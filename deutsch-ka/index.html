@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gedichtanalyse lernen</title>
+<meta name="claude:search" content="Lernseite für eine Deutsch-Klassenarbeit zur Gedichtanalyse politischer Lyrik. Man übt Stilmittel im Quiz und mit Karteikarten, bestimmt Reimschema und Metrum, geht eine Gedichtinterpretation Schritt für Schritt mit Musterlösungen durch und schreibt eigene Analysen, die eine KI bewertet, auch als Foto aus dem Heft. Schwarz-rot-goldene Gestaltung mit Frakturtitel, wie ein Lernheft zum Vormärz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111217);--ink:light-dark(#16151a,#f3f1ec);--mut:light-dark(#57545e,#ada9b6);--line:light-dark(#e3e0ea,#34323d);--blue:#2b5bff;--pink:#ff3d8b;--orange:#ff7417;--green:#0fae68;--yellow:#ffd23f;--violet:#7a4dff;--ac:var(--blue);--soft:color-mix(in srgb,var(--ac) 9%,var(--bg));--red:var(--ac);--gold:var(--yellow);--blk:#16151a;--ok:light-dark(#0b7d4a,#4fe09b);--okbg:light-dark(#dcf7e9,#12321f);--nobg:light-dark(#ffe1ea,#3d1424)}
+#v-schritt{--ac:var(--orange)}#v-selbst{--ac:var(--violet)}.view{--soft:color-mix(in srgb,var(--ac) 9%,var(--bg));--red:var(--ac)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+textarea,input,select{font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--yellow);color:#16151a}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:22px}
+.top h1{font:400 clamp(40px,7vw,64px)/1 "UnifrakturMaguntia",serif;letter-spacing:.01em}
+.top p{margin:8px 0 0;max-width:56ch;font-size:18px}
+.count{background:var(--pink);color:#fff;border-radius:16px;padding:12px 18px;font-weight:700;line-height:1.2;text-align:center;transform:rotate(-3deg)}
+.count b{display:block;font-size:30px}
+.flag{display:flex;height:10px}.flag i{flex:1}.flag i:nth-child(1){background:var(--blue)}.flag i:nth-child(2){background:var(--orange)}.flag i:nth-child(3){background:var(--violet)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
+.tab[aria-selected=true]{color:#fff;border-color:transparent}.tab[data-v=ueben][aria-selected=true]{background:var(--blue)}.tab[data-v=schritt][aria-selected=true]{background:var(--orange)}.tab[data-v=selbst][aria-selected=true]{background:var(--violet)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Gedichtanalyse</h1>
+      <p>Für die Deutsch-KA am Mittwoch. Politische Lyrik, Vormärz und so. Erst Stilmittel reinprügeln, dann einmal sauber durch eine Analyse, dann selbst schreiben.</p>
+    </div>
+    <div class="count" id="count" hidden></div>
+  </div>
+  <div class="flag"><i></i><i></i><i></i></div>
+</header>
+<nav class="tabs" aria-label="Bereiche">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" data-v="ueben">Übungsaufgaben</button>
+    <button class="tab" role="tab" data-v="schritt">Schritt für Schritt</button>
+    <button class="tab" role="tab" data-v="selbst">Selbst analysieren</button>
+  </div>
+</nav>
+<style>
+.kibar{background:color-mix(in srgb,var(--pink) 14%,var(--bg))}
+.kibar .wrap{padding-top:12px;padding-bottom:12px}
+.kibar summary{font-weight:700}
+.kibar ol{margin:10px 0;padding-left:22px}
+.kibar a{color:var(--pink);font-weight:700}
+.tokrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tokrow input{flex:1 1 260px;width:auto}
+.copyp{margin-left:8px}
+</style>
+<div class="kibar" id="kibar" hidden><div class="wrap">
+  <details id="kidet"><summary id="kisum">KI einrichten (für Bewertung und KI-Check)</summary>
+    <p style="margin:10px 0 0">Die Seite nutzt GitHub Models, die KI von GitHub. Kostet nichts, du brauchst nur einen Token:</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> öffnen</li>
+      <li>Name z. B. „deutsch-ka“, Ablauf 30 Tage</li>
+      <li>Unter <b>Permissions</b> bei <b>Models</b> auf <b>Read-only</b> stellen, sonst nichts</li>
+      <li>„Generate token“, kopieren, hier einfügen</li>
+    </ol>
+    <div class="tokrow"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_..."><button class="btn" id="toksave" style="background:var(--pink)">Speichern</button><button class="btn ghost" id="tokdel">Löschen</button></div>
+    <p class="muted" style="margin:8px 0 0">Der Token bleibt nur in diesem Browser gespeichert und landet nicht im Code auf GitHub. Gib ihn niemandem.</p>
+  </details>
+</div></div>
+
+<style>
+main{padding:28px 0 60px}
+.view[hidden]{display:none}
+.lead{background:var(--ac);color:#fff;border-radius:22px;padding:clamp(20px,3.5vw,34px);margin-bottom:20px}
+.lead h2{font-size:clamp(30px,4.5vw,44px)}
+.lead p{margin:8px 0 0;max-width:62ch;font-size:18px;opacity:.95}
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}
+.qcard{border:2.5px solid var(--ac);border-radius:18px;padding:clamp(18px,3vw,32px);background:var(--bg);max-width:820px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mut);font-weight:600;font-size:15px}
+.score{color:var(--red)}
+.qtext{font:600 clamp(22px,3.2vw,30px)/1.3 "Source Serif 4",serif;margin:14px 0 22px}
+.qtext.pre{white-space:pre-line;font-size:clamp(18px,2.4vw,22px);font-weight:400;font-style:italic}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{border:1.5px solid var(--line);background:var(--soft);border-radius:12px;padding:12px 14px;min-height:52px;text-align:left;font-weight:600}
+.opt:not(:disabled):hover{border-color:var(--ink)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.no{background:var(--nobg);border-color:var(--red)}
+.fb{margin-top:18px;padding:14px 16px;border-radius:12px;font-size:16px}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--nobg)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.card{--c:var(--blue);border:0;background:color-mix(in srgb,var(--c) 16%,var(--bg));border-radius:14px;padding:16px;text-align:left;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.card h3{font:600 22px/1.15 "Source Serif 4",serif}
+.card .back{display:none;font-size:15px}
+.card:nth-child(5n+2){--c:var(--pink)}.card:nth-child(5n+3){--c:var(--orange)}.card:nth-child(5n+4){--c:var(--green)}.card:nth-child(5n){--c:var(--violet)}
+.card.open{background:var(--c);color:#fff}.card.open i,.card.open b{color:#fff}
+.card.open .back{display:block}
+.card.open .hint{display:none}
+.hint{color:var(--mut);font-size:14px;margin-top:auto}
+.back i{color:var(--mut)}
+.back b{color:var(--red)}
+</style>
+<main class="wrap">
+
+<section class="view" id="v-ueben" hidden>
+  <div class="lead">
+    <div><h2>Übungsaufgaben</h2><p>Die 22 Stilmittel ohne Stern von eurem Blatt. Was du falsch hast, kommt kurz danach nochmal.</p></div>
+  </div>
+  <div class="sub" id="usub">
+    <button class="chip" data-u="quiz" aria-pressed="true">Stilmittel-Quiz</button>
+    <button class="chip" data-u="karten" aria-pressed="false">Karteikarten</button>
+    <button class="chip" data-u="reim" aria-pressed="false">Reim &amp; Metrum</button>
+    <button class="chip" data-u="bd" aria-pressed="false">Beschreibung oder Deutung?</button>
+  </div>
+  <div data-up="quiz">
+    <div class="sub" id="qmode">
+      <button class="chip" data-m="mix" aria-pressed="true">Gemischt</button>
+      <button class="chip" data-m="bsp" aria-pressed="false">Beispiel erkennen</button>
+      <button class="chip" data-m="def" aria-pressed="false">Definition erkennen</button>
+    </div>
+    <div id="quiz"></div>
+  </div>
+  <div data-up="karten" hidden>
+    <p style="color:var(--mut);margin-top:0">Tippen zum Umdrehen. Merk dir zu jedem Stilmittel auch eine Wirkung, ohne Wirkung gibt's in der KA kaum Punkte.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div data-up="reim" hidden><div id="reim"></div></div>
+  <div data-up="bd" hidden>
+    <p style="color:var(--mut);margin-top:0;max-width:70ch"><b>Beschreibung</b> = was man im Text sehen kann (Stilmittel, Form, Zitat). <b>Deutung</b> = was es bedeutet oder bewirkt. In der Analyse gehören immer beide zusammen.</p>
+    <div id="bd"></div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;gap:24px}
+@media(min-width:900px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.two .left{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 92px);overflow:auto}}
+.poem{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.poem h3{font:600 clamp(26px,3.4vw,34px)/1.1 "Source Serif 4",serif}
+.poem .by{margin:6px 0 16px;color:var(--mut)}
+.stro{margin-bottom:16px}
+.ln{display:grid;grid-template-columns:2.2em 1fr;font:18px/1.55 "Source Serif 4",serif;border-radius:6px;padding:0 6px}
+.ln .no{color:var(--mut);font:13px/2.1 "Source Sans 3",sans-serif;text-align:right;padding-right:10px}
+.ln.hl{background:var(--yellow);color:#16151a}.ln.hl .no{color:#16151a}
+.src{font-size:14px;color:var(--mut);margin:0}
+.ki{display:inline-block;background:var(--gold);color:var(--blk);font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.steps button{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;font-size:15px}
+.steps button.cur{background:var(--ac);color:#fff;border-color:var(--ac)}
+.steps button.seen:not(.cur){border-color:var(--ok);color:var(--ok)}
+.stepbox{border:2.5px solid var(--ac);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.stepbox h3{font:600 clamp(26px,3.4vw,34px)/1.1 "Source Serif 4",serif;margin-bottom:10px}
+.task{font-size:18px;margin:0 0 12px}
+.tip{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-bottom:14px}
+.tip b{color:var(--ac)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.ai{white-space:pre-wrap;background:var(--soft);border-left:0;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:16px}
+.ai[hidden]{display:none}
+.sol{margin-top:16px;padding:18px;border-radius:14px;background:var(--okbg)}
+.sol[hidden]{display:none}
+.sol h4{margin:0 0 8px;font-size:15px;color:var(--ok)}
+.sol p{margin:0 0 10px}
+.sol ul{margin:0 0 10px;padding-left:20px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg);border-radius:10px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--soft)}tbody tr.on{background:var(--yellow);color:#16151a}
+td:first-child{font-family:"Source Serif 4",serif;font-style:italic}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+details{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:14px}
+summary{font-weight:700;cursor:pointer;min-height:28px}
+details ul{margin:10px 0 4px;padding-left:20px}
+.muted{color:var(--mut);font-size:15px}
+</style>
+<section class="view" id="v-schritt" hidden>
+  <div class="lead">
+    <div><h2>Schritt für Schritt</h2><p>Der Ablauf aus eurem Buch, Schritt für Schritt. Erst selbst probieren, dann aufdecken. Die Verse, um die es geht, werden gelb.</p></div>
+  </div>
+  <div class="sub" id="spick"></div>
+  <div class="two">
+    <div class="left" id="spoem"></div>
+    <div>
+      <div class="steps" id="snav"></div>
+      <div class="stepbox" id="sbox"></div>
+      <details style="margin-top:16px"><summary>Formulierungshilfen (Beschreibung + Deutung verbinden)</summary>
+        <ul>
+          <li>Dafür spricht …, denn …</li>
+          <li>Dieser Eindruck entsteht dadurch, dass …</li>
+          <li>Darauf weist … hin.</li>
+          <li>Dadurch wird signalisiert, dass …</li>
+          <li>Man erkennt das daran, dass …</li>
+          <li>Durch die Metapher „…“ (V. …) verdeutlicht der Sprecher, dass …</li>
+        </ul>
+        <p class="muted">Zwei Wege: Erst Stilmittel zeigen, benennen, beschreiben und dann deuten. Oder erst die Deutung behaupten und sie dann mit dem Stilmittel belegen.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+.drop{border:2px dashed var(--line);border-radius:14px;padding:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.drop label{cursor:pointer}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumb{position:relative;width:76px;height:96px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb button{position:absolute;top:2px;right:2px;width:28px;height:28px;border-radius:50%;border:0;background:var(--blk);color:#fff;font-weight:700;line-height:1}
+.status{font-weight:600;color:var(--mut);margin:8px 0}
+.res{margin-top:22px;border:2.5px solid var(--ac);border-radius:18px;overflow:hidden}
+.res[hidden]{display:none}
+.reshead{background:var(--ac);color:#fff;padding:20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.grade{font:700 64px/1 "Source Serif 4",serif;background:var(--yellow);color:#16151a;border-radius:18px;padding:8px 22px}
+.reshead p{margin:4px 0 0;max-width:60ch}
+.resbody{padding:20px;display:grid;gap:18px}
+.crit{display:grid;gap:8px}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}
+.cr .bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.cr .bar i{display:block;height:100%;background:var(--ac)}
+.cr .c{grid-column:1/-1;color:var(--mut);font-size:14px}
+.resbody h4{margin:0 0 6px;font-size:18px}
+.resbody ul{margin:0;padding-left:20px}
+.resbody li{margin-bottom:6px}
+.fix{border-left:0;background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:15px}
+.fix .z{font-family:"Source Serif 4",serif;font-style:italic}
+.fix .b{color:var(--ok);font-weight:600}
+.panel{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:16px;display:grid;gap:10px}
+.panel[hidden]{display:none}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px}
+</style>
+<section class="view" id="v-selbst" hidden>
+  <div class="lead">
+    <div><h2>Selbst analysieren</h2><p>Gedicht aussuchen, Analyse schreiben (oder Heft abfotografieren) und bewerten lassen. Bewertet wird nach der Checkliste aus eurem Buch, mit Punkten und Note.</p></div>
+  </div>
+  <div class="sub" id="opick"></div>
+  <div class="row" style="margin-top:-8px">
+    <button class="btn ghost" id="bgen">Neues KI-Gedicht erzeugen</button>
+    <button class="btn ghost" id="bown">Eigenes Gedicht einfügen</button>
+  </div>
+  <div class="panel" id="pgen" hidden>
+    <b>Neues Übungsgedicht von der KI</b>
+    <select id="gep">
+      <option value="vormaerz">Vormärz (um 1840): Zensur, Pressefreiheit, Armut, Fürsten</option>
+      <option value="nachkrieg">Nachkriegslyrik (um 1947): Trümmer, Schuld, Warnung vor Krieg</option>
+      <option value="heute">Politische Lyrik heute: Klima, Social Media, Krieg, Demokratie</option>
+    </select>
+    <div class="row" style="margin:0"><button class="btn" id="bgo">Erzeugen</button><span class="status" id="gst"></span></div>
+  </div>
+  <div class="panel" id="pown" hidden>
+    <b>Gedicht vom Lehrer oder aus dem Netz</b>
+    <div class="grid3"><input id="ot" placeholder="Titel"><input id="oa" placeholder="Autor/in"><input id="oj" placeholder="Jahr"></div>
+    <textarea id="ox" rows="8" placeholder="Gedichttext hier rein. Leerzeile = neue Strophe."></textarea>
+    <div class="row" style="margin:0"><button class="btn" id="bosave">Übernehmen</button></div>
+  </div>
+  <div class="two">
+    <div class="left" id="opoem"></div>
+    <div>
+      <details><summary>Checkliste aus dem Buch</summary>
+        <ul>
+          <li>Einleitung: Textart, Titel, Autor/in, Entstehungsjahr, Thema</li>
+          <li>Sprechsituation: Sprecher, Adressat, Absicht</li>
+          <li>Inhalt strophenweise mit eigenen Worten</li>
+          <li>Form und Aufbau beschreiben und auf den Inhalt beziehen (Wirkung)</li>
+          <li>Sprachliche Mittel benennen und ihre Wirkung erklären</li>
+          <li>Epoche und Entstehungszeit einbeziehen</li>
+          <li>Schluss: Ergebnisse zusammenfassen, Stellung nehmen</li>
+          <li>Alles mit Zitat und Versangabe belegen, z. B. „…“ (V. 3)</li>
+        </ul>
+      </details>
+      <label class="muted" for="otext">Deine Interpretation (wird automatisch gespeichert)</label>
+      <textarea id="otext" rows="14" placeholder="Das Gedicht „…“ von … aus dem Jahr … ist ein politisches Gedicht des …"></textarea>
+      <div class="drop" style="margin-top:12px">
+        <label class="btn ghost" for="ofile">Fotos aus dem Heft</label>
+        <input type="file" id="ofile" accept="image/*" multiple hidden>
+        <span class="muted">Mehrere Seiten gehen. Gerade fotografieren, gutes Licht.</span>
+        <div class="thumbs" id="othumbs"></div>
+      </div>
+      <div class="row"><button class="btn" id="bgrade">Bewerten lassen</button></div>
+      <div class="status" id="ost"></div>
+      <div class="res" id="ores" hidden></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+
+/* ---------- Stilmittel (nur ohne Stern) ---------- */
+const SM=[
+{n:'Alliteration',d:'Gleiche Anfangslaute bei aufeinanderfolgenden Wörtern',b:'„Milch macht müde Männer munter.“',w:'macht Wörter klanglich auffällig und einprägsam, verbindet und betont sie'},
+{n:'Anapher',d:'Wiederholung gleicher Wörter am Beginn aufeinanderfolgender Sätze, Verse oder Teilsätze',b:'„Er lacht nicht laut. Er lacht lieber leise.“',w:'Eindringlichkeit, klare Struktur, das wiederholte Wort wird betont'},
+{n:'Antithese',d:'Gegenüberstellung von gegensätzlichen Begriffen oder Gedanken',b:'„Gut ist mein Gedanke, böse mein Wille.“',w:'Gegensatz wird scharf sichtbar, Spannung, Zuspitzung'},
+{n:'Chiasmus',d:'Symmetrische Überkreuzstellung syntaktisch oder semantisch entsprechender Satzglieder (A-B / B-A)',b:'„Die Kunst ist lang, und kurz ist unser Leben.“',w:'kunstvolle Spiegelung, betont meist einen Gegensatz'},
+{n:'Ellipse',d:'Auslassung eines Satzteils oder Wortes, die zu einem unvollständigen Satz führt',b:'„Er rannte nach draußen. Blieb stehen. Keuchte.“',w:'Verknappung, Tempo, Aufregung oder Härte, wirkt gesprochen'},
+{n:'Euphemismus',d:'Beschönigende oder verhüllende Umschreibung',b:'„preisgünstig“ statt „billig“; „freisetzen“ statt „entlassen“',w:'verharmlost oder verschleiert, kann manipulieren oder schonen'},
+{n:'Hyperbel',d:'Starke Übertreibung',b:'„ein Meer von Tränen“; „todmüde sein“',w:'macht Gefühl oder Aussage drastisch und eindringlich'},
+{n:'Inversion',d:'Umkehrung der üblichen Satzgliedstellung (meist zur Hervorhebung)',b:'„Glänzend sind deine Augen.“',w:'das vorangestellte Wort wird hervorgehoben'},
+{n:'Ironie',d:'Uneigentliches Sprechen, bei dem das Gegenteil des Gesagten gemeint ist',b:'„Auf diese Klassenarbeit haben Sie sicher zwei Wochen gelernt.“',w:'Spott, Kritik, Distanz'},
+{n:'Klimax',d:'Mehrgliedrige Steigerung vom Schwächeren zum Stärkeren',b:'„Ich kam, sah und siegte.“',w:'Spannung und Dringlichkeit steigen, Höhepunkt am Ende'},
+{n:'Metapher',d:'Bildhafte Bedeutungsübertragung aufgrund einer Ähnlichkeitsbeziehung (ohne Vergleichswort „wie“)',b:'„Jakob ist der Einstein in dieser Klasse.“; „ein Meer aus Licht“',w:'veranschaulicht, macht Abstraktes greifbar, weckt Gefühle'},
+{n:'Neologismus',d:'Wortneuschöpfung bzw. neu geprägte Wortverbindung',b:'„Wutbürger“; „Cyberkrieg“; „Klimakleber“',w:'fällt auf, benennt Neues, oft mit Witz oder Kritik'},
+{n:'Oxymoron',d:'Enge Verbindung zweier einander widersprechender Begriffe',b:'„Hassliebe“; „geliebter Feind“; „schwarze Milch“',w:'zeigt Zerrissenheit oder Widersprüchlichkeit, regt zum Nachdenken an'},
+{n:'Paradoxon',d:'Scheinbar widersprüchliche Aussage, die bei genauerem Nachdenken einen tieferen Sinn ergibt',b:'„Weniger ist mehr.“; „Ich weiß, dass ich nichts weiß.“',w:'irritiert, regt zum Nachdenken an, transportiert eine tiefere Wahrheit'},
+{n:'Parallelismus',d:'Wiederholung derselben syntaktischen Struktur in aufeinanderfolgenden Sätzen oder Teilsätzen',b:'„Reden ist Silber, Schweigen ist Gold.“',w:'Ordnung und Rhythmus, macht Gleichheit oder Gegensatz deutlich'},
+{n:'Personifikation',d:'Übertragung menschlicher Eigenschaften, Handlungen oder Gefühle auf Unbelebtes oder Abstraktes',b:'„Die Sonne lacht.“; „Mutter Natur“; „Vater Staat“',w:'belebt, macht Dinge nah oder mächtig, als würden sie selbst handeln'},
+{n:'Pleonasmus',d:'Verbindung von Wörtern unterschiedlicher Wortart mit derselben Bedeutungsinfo (Redundanz)',b:'„der weiße Schimmel“; „der nasse Regen“',w:'Verstärkung, manchmal einfach überflüssig doppelt'},
+{n:'Repetitio',d:'Unmittelbare oder nahe Wiederholung eines Wortes bzw. einer Wortgruppe zur Verstärkung',b:'„Ach! Ach! Wo bist du?“; „Mein Vater, mein Vater, jetzt faßt er mich an!“',w:'Eindringlichkeit, Nachdruck, starkes Gefühl'},
+{n:'Rhetorische Frage',d:'Scheinfrage, auf die keine Antwort erwartet wird, weil sie als selbstverständlich gilt',b:'„Wer kann das schon verstehen?“',w:'bezieht den Leser ein, erzwingt Zustimmung, wirkt als Appell'},
+{n:'Symbol',d:'Konkretes Sinnbild, das über sich hinaus auf einen abstrakten, kulturell geprägten Bedeutungszusammenhang verweist',b:'„Taube“; „Ring“; „Farbe Schwarz“',w:'verweist auf eine größere Idee, gibt Bedeutungstiefe'},
+{n:'Tautologie',d:'Wiederholung desselben Inhalts durch zwei oder mehr bedeutungsähnliche Wörter gleicher Wortart',b:'„voll und ganz“; „nie und nimmer“; „nackt und bloß“',w:'Verstärkung, Nachdruck'},
+{n:'Vergleich',d:'Verknüpfung zweier Bedeutungsbereiche über ein gemeinsames Merkmal (mit Vergleichspartikel wie „wie“, „als“)',b:'„Achill ist stark wie ein Löwe.“',w:'veranschaulicht durch ein bekanntes Bild'}
+];
+const SMn=SM.map(s=>s.n);
+const smBy=n=>SM.find(s=>s.n===n);
+/* [Beispiel, Lösung, Ablenker die auch passen könnten -> nicht anbieten] */
+const EX=[
+['„Wind und Wellen wüten wild.“','Alliteration',['Personifikation']],
+['„Bürger, Bauern, Bettler, alle kamen zum Marktplatz.“','Alliteration',['Klimax']],
+['„Wir wollen Brot. Wir wollen Arbeit. Wir wollen Freiheit.“','Anapher',['Parallelismus','Klimax','Repetitio']],
+['„Das mit der Sonne kreist? / Das mit den Wogen donnert fort?“ (Herwegh)','Anapher',['Parallelismus','Rhetorische Frage','Personifikation']],
+['„Oben der Reichtum, unten die Not.“','Antithese',['Parallelismus','Ellipse']],
+['„Heute Jubel, morgen Tränen.“','Antithese',['Ellipse','Parallelismus']],
+['„Ich liebe den Frieden, den Krieg hasse ich.“','Chiasmus',['Antithese','Inversion']],
+['„Eng ist die Welt, und das Gehirn ist weit.“ (Schiller)','Chiasmus',['Antithese','Inversion']],
+['„Je früher, desto besser.“','Ellipse',['Paradoxon']],
+['„Feuer! Raus hier! Schnell!“','Ellipse',['Repetitio']],
+['„Er ist von uns gegangen.“ (statt: Er ist gestorben.)','Euphemismus',['Metapher']],
+['„Kollateralschaden“ (statt: getötete Zivilisten)','Euphemismus',['Neologismus','Metapher']],
+['„Ich hab dir das schon tausendmal gesagt.“','Hyperbel',[]],
+['„Das dauert ja eine Ewigkeit.“','Hyperbel',['Metapher']],
+['„Groß war der Jubel im Saal.“','Inversion',[]],
+['„Unendlich ist die Sehnsucht.“','Inversion',['Hyperbel']],
+['„Na super, schon wieder Regen beim Ausflug.“','Ironie',['Ellipse']],
+['„Wie pünktlich du heute bist!“ (zu jemandem, der eine Stunde zu spät kommt)','Ironie',['Vergleich']],
+['„Erst flüsterten sie, dann redeten sie, schließlich schrien sie.“','Klimax',['Parallelismus']],
+['„Er zögerte, er kämpfte, er siegte.“','Klimax',['Anapher','Parallelismus']],
+['„Sie hat ein Herz aus Stein.“','Metapher',['Hyperbel']],
+['„Das Zauberschwert, dem jede Lüge fällt“ (gemeint: das freie Wort)','Metapher',['Personifikation','Symbol']],
+['„Smombie“ (Smartphone-Zombie)','Neologismus',[]],
+['„Altdeutschland“ (Heine über das alte, untergehende Deutschland)','Neologismus',['Symbol']],
+['„eisige Glut“','Oxymoron',['Antithese','Paradoxon']],
+['„bittersüß“','Oxymoron',['Antithese','Paradoxon']],
+['„Das einzig Beständige ist der Wandel.“','Paradoxon',['Oxymoron','Antithese']],
+['„Je mehr ich lerne, desto mehr merke ich, wie wenig ich weiß.“','Paradoxon',['Antithese','Klimax']],
+['„Die Nacht war kalt, der Weg war weit.“','Parallelismus',['Alliteration']],
+['„Das Brot wird teurer, die Löhne werden knapper.“','Parallelismus',['Antithese','Klimax']],
+['„Die Stadt schläft.“','Personifikation',['Metapher']],
+['„Die Wahrheit klopft an jede Tür.“','Personifikation',['Metapher']],
+['„ein runder Kreis“','Pleonasmus',['Tautologie']],
+['„eine tote Leiche“','Pleonasmus',['Tautologie']],
+['„Kennt ihr, kennt ihr das freie Wort?“ (Herwegh)','Repetitio',['Rhetorische Frage','Anapher']],
+['„Nie, nie, nie wieder Krieg!“','Repetitio',['Anapher','Klimax']],
+['„Wer will schon für immer unfrei sein?“','Rhetorische Frage',[]],
+['„Ist das etwa gerecht?“','Rhetorische Frage',['Ironie']],
+['„die weiße Taube“ (für Frieden)','Symbol',['Metapher']],
+['„die Fahne in Schwarz-Rot-Gold“ (für Einheit und Freiheit, 1848)','Symbol',['Metapher']],
+['„einzig und allein“','Tautologie',['Pleonasmus']],
+['„immer und ewig“','Tautologie',['Pleonasmus','Hyperbel']],
+['„Das Wort rauscht wie das freie Meer.“ (Herwegh)','Vergleich',['Personifikation','Metapher']],
+['„Er ist schneller als der Wind.“','Vergleich',['Hyperbel','Metapher']]
+];
+const opts4=(n,x)=>shuf([n,...shuf(SMn.filter(m=>m!==n&&!x.includes(m))).slice(0,3)]);
+const smEx=n=>{const s=smBy(n);return `<b>${n}:</b> ${s.d}.<br><b>Typische Wirkung:</b> ${s.w}.<br><b>Beispiel vom Blatt:</b> ${s.b}`};
+let qmode='mix';
+const smItems=()=>{const o=[];if(qmode!=='def')EX.forEach(([t,n,x])=>o.push({q:t,sub:'Welches Stilmittel ist das?',a:n,opts:opts4(n,x),ex:smEx(n)}));if(qmode!=='bsp')SM.forEach(s=>o.push({q:s.d,sub:'Welches Stilmittel passt zur Definition?',a:s.n,opts:opts4(s.n,[]),ex:smEx(s.n)}));return shuf(o)};
+
+const RO=['Paarreim (aabb)','Kreuzreim (abab)','Umarmender Reim (abba)','Schweifreim (aabccb)'];
+const MO=['Jambus (xX)','Trochäus (Xx)','Daktylus (Xxx)','Anapäst (xxX)'];
+const REIM=()=>shuf([
+{q:'Ich weiß nicht, was soll es bedeuten,\nDaß ich so traurig bin;\nEin Märchen aus alten Zeiten,\nDas kommt mir nicht aus dem Sinn.\n(Heine, Loreley)',pre:1,sub:'Welches Reimschema?',a:RO[1],opts:RO,ex:'bedeuten / Zeiten = a, bin / Sinn = b, also abab. Kreuzreim wirkt geordnet und liedhaft.'},
+{q:'Ein Fluch dem Gotte, zu dem wir gebeten\nIn Winterskälte und Hungersnöten;\nWir haben vergebens gehofft und geharrt,\nEr hat uns geäfft, gefoppt und genarrt\n(Heine, Die schlesischen Weber)',pre:1,sub:'Welches Reimschema?',a:RO[0],opts:RO,ex:'gebeten / Hungersnöten = a, geharrt / genarrt = b, also aabb. Paarreim wirkt einfach, hämmernd, eingängig.'},
+{q:'Die Straßen liegen still und leer,\nkein Fenster, das noch Licht verspricht,\nein Kind, das leise mit sich spricht,\nund über allem Wolken, schwer.\n(Übungsstrophe)',pre:1,sub:'Welches Reimschema?',a:RO[2],opts:RO,ex:'leer / schwer umschließen verspricht / spricht: abba. Der umarmende Reim wirkt geschlossen, fast wie eingesperrt.'},
+{q:'Der Mond ist aufgegangen,\nDie goldnen Sternlein prangen\nAm Himmel hell und klar;\nDer Wald steht schwarz und schweiget,\nUnd aus den Wiesen steiget\nDer weiße Nebel wunderbar.\n(Claudius, Abendlied)',pre:1,sub:'Welches Reimschema?',a:RO[3],opts:RO,ex:'aufgegangen / prangen = a, klar / wunderbar = b, schweiget / steiget = c: aabccb, das ist ein Schweifreim.'},
+{q:'Kennt ihr, kennt ihr das freie Wort,\nDas mit der Sonne kreist?\nDas mit den Wogen donnert fort?\nDas mit dem Sturme reist?\n(Herwegh, Gutenbergslied)',pre:1,sub:'Welches Reimschema haben V. 1–4?',a:RO[1],opts:RO,ex:'Wort / fort = a, kreist / reist = b, also abab (Kreuzreim). Die ganze Strophe: abab ccb.'},
+{q:'„Der Mond ist aufgegangen“',sub:'Welches Metrum?',a:MO[0],opts:MO,ex:'der MOND ist AUF-ge-GAN-gen: unbetont, betont, also Jambus.'},
+{q:'„Leise zieht durch mein Gemüt“ (Heine)',sub:'Welches Metrum?',a:MO[1],opts:MO,ex:'LEI-se ZIEHT durch MEIN ge-MÜT: betont, unbetont, also Trochäus.'},
+{q:'„Das mit dem Sturme reist“ (Herwegh)',sub:'Welches Metrum?',a:MO[0],opts:MO,ex:'das MIT dem STUR-me REIST: Jambus, hier drei Hebungen (dreihebiger Jambus).'},
+{q:'Das Wort „Königin“',sub:'Welcher Versfuß?',a:MO[2],opts:MO,ex:'KÖ-ni-gin: eine betonte, zwei unbetonte Silben = Daktylus.'},
+{q:'Das Wort „Elefant“',sub:'Welcher Versfuß?',a:MO[3],opts:MO,ex:'e-le-FANT: zwei unbetonte, eine betonte Silbe = Anapäst.'},
+{q:'Das Wort „Freiheit“',sub:'Welcher Versfuß?',a:MO[1],opts:MO,ex:'FREI-heit: betont, unbetont = Trochäus.'},
+{q:'Das Wort „Gedicht“',sub:'Welcher Versfuß?',a:MO[0],opts:MO,ex:'ge-DICHT: unbetont, betont = Jambus.'},
+{q:'Ein Vers endet auf „…Zeilen“ (ZEI-len).',sub:'Welche Kadenz?',a:'weiblich (unbetonte letzte Silbe)',opts:['männlich (betonte letzte Silbe)','weiblich (unbetonte letzte Silbe)'],ex:'Die letzte Silbe „-len“ ist unbetont: weibliche Kadenz. Wirkt weicher. Männliche Kadenz (z. B. „Wort“) wirkt hart und bestimmt.'},
+{q:'Ein Vers endet auf „…das freie Wort“.',sub:'Welche Kadenz?',a:'männlich (betonte letzte Silbe)',opts:['männlich (betonte letzte Silbe)','weiblich (unbetonte letzte Silbe)'],ex:'„Wort“ ist betont: männliche Kadenz, wirkt kraftvoll und entschieden.'},
+{q:'„Wir weben, wir weben!“ steht am Ende jeder Strophe von Heines Weber-Gedicht.',sub:'Wie nennt man das?',a:'Refrain (Kehrreim)',opts:shuf(['Refrain (Kehrreim)','Anapher','Parallelismus','Enjambement']),ex:'Ein Vers, der am Strophenende immer wiederkehrt, ist ein Refrain (Kehrreim). Wirkt wie der Takt des Webstuhls.'},
+{q:'Ein Satz geht über das Versende hinaus in den nächsten Vers weiter.',sub:'Wie nennt man das?',a:'Enjambement (Zeilensprung)',opts:shuf(['Enjambement (Zeilensprung)','Ellipse','Inversion','Refrain (Kehrreim)']),ex:'Enjambement = Zeilensprung. Gegenteil: Zeilenstil (Satz endet mit dem Vers). Wirkt fließend, manchmal überraschend.'}
+]);
+const BDL=['Beschreibung','Deutung'];
+const BD=()=>shuf([
+['Das eigentliche Thema des Gedichts ist die Freiheit.','Deutung'],
+['In V. 2 bis 5 häufen sich sprachliche Bilder aus dem Bereich der Natur.','Beschreibung'],
+['Der Sprecher will das Publikum aktivieren und mitreißen.','Deutung'],
+['Das freie Wort wirkt machtvoll und überall, wie die Naturgewalten.','Deutung'],
+['Auffallend häufig wird das Adjektiv „frei“ verwendet (V. 1, 7, 19, 20, 28).','Beschreibung'],
+['Die Adressaten werden mit sich wiederholenden Wendungen eingebunden („Kennt ihr …“, V. 1, 7, 8).','Beschreibung'],
+['Das Gedicht besteht aus vier Strophen mit je sieben Versen.','Beschreibung'],
+['Durch den regelmäßigen Rhythmus wirkt das Gedicht wie ein Lied, das zum Mitsingen einlädt.','Deutung'],
+['Der Refrain „Wir weben, wir weben!“ steht am Ende jeder Strophe.','Beschreibung'],
+['Die Weber drohen dem alten Staat mit seinem Untergang.','Deutung'],
+['In V. 14 steht ein Vergleich: „wie Hunde“.','Beschreibung'],
+['Heine kritisiert, dass Kirche und König die Armen im Stich lassen.','Deutung']
+].map(([q,a])=>({q:'„'+q+'“',sub:'Beschreibung oder Deutung?',a,opts:BDL,ex:a==='Beschreibung'?'Das kann man direkt im Text sehen oder nachzählen, also Beschreibung. Jetzt bräuchte es noch eine Deutung dazu.':'Das ist eine Interpretation, also was es bedeutet oder bewirkt. Muss mit einem Textbeleg gestützt werden.'})));
+
+function quiz(el,build,key){
+  let q=build(),cur=null,done=false,st=LS.get(key,{r:0,n:0});
+  const sc=()=>`${st.r} von ${st.n} richtig`;
+  function draw(){if(!q.length)q=build();cur=q[0];done=false;
+    el.innerHTML=`<div class="qcard"><div class="qmeta"><span>${esc(cur.sub)}</span><span class="score">${sc()}</span></div><div class="qtext${cur.pre?' pre':''}">${cur.pre?esc(cur.q):cur.q}</div><div class="opts">${cur.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div class="fb" hidden></div><div class="qnav"><button class="btn ghost" data-act="reset">Zähler zurücksetzen</button><button class="btn" data-act="next" hidden>Weiter</button></div></div>`}
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('opt')&&!done){done=true;const ok=cur.opts[b.dataset.i]===cur.a;st.n++;if(ok)st.r++;LS.set(key,st);
+      el.querySelectorAll('.opt').forEach(x=>{const v=cur.opts[x.dataset.i];if(v===cur.a)x.classList.add('ok');else if(x===b)x.classList.add('no');x.disabled=true});
+      const fb=el.querySelector('.fb');fb.hidden=false;fb.className='fb '+(ok?'good':'bad');fb.innerHTML=(ok?'<b>Richtig.</b> ':`<b>Falsch. Richtig ist: ${esc(cur.a)}</b><br>`)+cur.ex;
+      el.querySelector('.score').textContent=sc();q.shift();if(!ok)q.splice(Math.min(3,q.length),0,cur);
+      const nx=el.querySelector('[data-act=next]');nx.hidden=false;nx.focus()}
+    else if(b.dataset.act==='next')draw();
+    else if(b.dataset.act==='reset'){st={r:0,n:0};LS.set(key,st);el.querySelector('.score').textContent=sc()}});
+  draw();return{rebuild(){q=build();draw()}};
+}
+const smQ=quiz($('#quiz'),smItems,'ka-q-sm');
+quiz($('#reim'),REIM,'ka-q-reim');
+quiz($('#bd'),BD,'ka-q-bd');
+$('#qmode').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;qmode=b.dataset.m;$('#qmode').querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));smQ.rebuild()});
+$('#cards').innerHTML=SM.map((s,i)=>`<button class="card" data-i="${i}"><h3>${s.n}</h3><span class="hint">Umdrehen</span><span class="back">${s.d}.<br><i>${s.b}</i><br><b>Wirkung:</b> ${s.w}.</span></button>`).join('');
+$('#cards').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('open')});
+$('#usub').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;$('#usub').querySelectorAll('[data-u]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('[data-up]').forEach(p=>p.hidden=p.dataset.up!==b.dataset.u)});
+
+/* ---------- Gedichte ---------- */
+const POEMS={
+gutenberg:{t:'Gutenbergslied',a:'Georg Herwegh',j:'1840',ep:'Vormärz',src:'Aus eurem Buch, S. 203. Anlass: 400 Jahre Buchdruck, Feier in Konstanz 1840.',s:[
+['Kennt ihr, kennt ihr das freie Wort,','Das mit der Sonne kreist?','Das mit den Wogen donnert fort?','Das mit dem Sturme reist?','Das reich wie Tau vom Himmel tropft,','An Hütten und Paläste klopft?','Kennt ihr den freien Geist?'],
+['Kennt ihr, kennt ihr das Zauberschwert,','Dem jede Lüge fällt?','Kennt ihr den Meister, lieb und wert?','Kennt ihr der Helden Held?','Von Gutenberg singt mir ein Lied,','Ein Lied vom guten Waffenschmied,','Ein Lied vom Mann der Welt!'],
+['Die Wahrheit klingt von Ohr zu Ohr,','Sie klingt von Mund zu Mund,','Sie hat wie Sterne ihren Chor','Und tut sich allwärts kund;','Das Wort rauscht wie das freie Meer','Frei um die weite Erde her','Und schließt den Völkerbund.'],
+['Und der es so aus stummer Nacht','Erlöst, der das getan,','Der tausendfältig es gemacht,','Dem stimmt ein Loblied an!','Heil ihm, Heil ihm und seinem Werk!','Dem Gutenberg, dem besten Berg!','Heil jedem freien Mann!']]},
+weber:{t:'Die schlesischen Weber',a:'Heinrich Heine',j:'1844',ep:'Vormärz',src:'Gemeinfrei. Entstanden nach dem Weberaufstand in Schlesien im Juni 1844.',s:[
+['Im düstern Auge keine Träne,','Sie sitzen am Webstuhl und fletschen die Zähne:','Deutschland, wir weben dein Leichentuch,','Wir weben hinein den dreifachen Fluch –','Wir weben, wir weben!'],
+['Ein Fluch dem Gotte, zu dem wir gebeten','In Winterskälte und Hungersnöten;','Wir haben vergebens gehofft und geharrt,','Er hat uns geäfft, gefoppt und genarrt –','Wir weben, wir weben!'],
+['Ein Fluch dem König, dem König der Reichen,','Den unser Elend nicht konnte erweichen,','Der den letzten Groschen von uns erpreßt,','Und uns wie Hunde erschießen läßt –','Wir weben, wir weben!'],
+['Ein Fluch dem falschen Vaterlande,','Wo nur gedeihen Schmach und Schande,','Wo jede Blume früh geknickt,','Wo Fäulnis und Moder den Wurm erquickt –','Wir weben, wir weben!'],
+['Das Schiffchen fliegt, der Webstuhl kracht,','Wir weben emsig Tag und Nacht –','Altdeutschland, wir weben dein Leichentuch,','Wir weben hinein den dreifachen Fluch,','Wir weben, wir weben!']]},
+hunger:{t:'Das Hungerlied',a:'Georg Weerth',j:'um 1845',ep:'Vormärz',src:'Gemeinfrei. Weerth (1822–1856) schrieb über das Elend der Arbeiter.',s:[
+['Verehrter Herr und König,','Weißt du die schlimme Geschicht?','Am Montag aßen wir wenig,','Und am Dienstag aßen wir nicht.'],
+['Und am Mittwoch mußten wir darben,','Und am Donnerstag litten wir Not;','Und ach, am Freitag starben','Wir fast den Hungertod!'],
+['Drum laß am Samstag backen','Das Brot, fein säuberlich –','Sonst werden wir sonntags packen','Und fressen, o König, dich!']]},
+zensor:{t:'An die Zensoren',a:'KI-generiert',j:'im Stil des Vormärz',ki:1,ep:'Vormärz',src:'Übungsgedicht, von einer KI im Stil der Vormärz-Lyrik geschrieben.',s:[
+['Ihr streicht mit rotem Stift die Zeilen,','Ihr sperrt das Wort in Ketten ein,','Ihr glaubt, die Wahrheit müsse weilen','Im Kerker hinter Stahl und Stein.'],
+['Doch hört ihr nicht das leise Raunen,','Das durch die engen Gassen zieht?','Es flüstern Bürger, Bauern staunen,','Und aus dem Flüstern wird ein Lied.'],
+['Ihr könnt die Bücher wohl verbrennen,','Die Asche trägt der Wind davon –','Bald wird das ganze Land erkennen:','Der Funke glüht im Volke schon.'],
+['Drum zittert nur in euren Hallen,','Die Zeit steht nicht für euch mehr still:','Das Wort wird wie ein Donner hallen,','Wenn erst das Volk die Freiheit will!']]},
+truemmer:{t:'Trümmersommer',a:'KI-generiert',j:'im Stil der Nachkriegslyrik',ki:1,ep:'Nachkriegsliteratur',src:'Übungsgedicht, von einer KI im Stil der Nachkriegslyrik (um 1947) geschrieben.',s:[
+['Wir sitzen auf den Steinen,','die einmal unser Haus waren.','Die Kinder spielen Krieg','mit Stöcken statt Gewehren.'],
+['Wir zählen nicht mehr die Toten.','Wir zählen Brot.','Wir zählen Kartoffeln.','Wir zählen die Tage.'],
+['Aus dem Radio','sprechen schon wieder Männer','mit festen Stimmen','von Ehre und von Stärke.'],
+['Hört nicht hin.','Baut Fenster, keine Mauern.','Pflanzt Bohnen in die Bombentrichter.','Vergesst nicht.']]}
+};
+const allPoems=()=>{const o={...POEMS};LS.get('ka-extra',[]).forEach(p=>o[p.id]=p);return o};
+function poemHTML(p){let n=0;return `<div class="poem"><h3>${esc(p.t)}</h3><p class="by">${esc(p.a)}${p.ki?'<span class="ki">KI</span>':''}${p.j?' · '+esc(p.j):''}</p>${p.s.map(st=>`<div class="stro">${st.map(l=>{n++;return `<div class="ln" data-n="${n}"><span class="no">${n}</span><span>${esc(l)}</span></div>`}).join('')}</div>`).join('')}${p.src?`<p class="src">${esc(p.src)}</p>`:''}</div>`}
+const poemText=p=>{let n=0;return `„${p.t}“ – ${p.a} (${p.j||'Jahr unbekannt'})\n\n`+p.s.map(st=>st.map(l=>`V. ${++n}: ${l}`).join('\n')).join('\n\n')};
+function hl(box,lines){box.querySelectorAll('.ln').forEach(l=>l.classList.toggle('hl',!!lines&&lines.includes(+l.dataset.n)))}
+
+/* ---------- KI ---------- */
+const sP=(window.claude&&claude.use)?claude.use('sample').catch(()=>null):Promise.resolve(null);
+const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+async function ghAsk(prompt,opts,tok){
+  const content=[{type:'text',text:prompt}];
+  for(const im of (opts.images||[]))content.push({type:'image_url',image_url:{url:await b64(im),detail:'high'}});
+  const body={model:opts.modelTier==='complex'?'openai/gpt-4.1':'openai/gpt-4.1-mini',messages:[{role:'user',content:opts.images&&opts.images.length?content:prompt}],max_tokens:3500,temperature:.4};
+  if(opts.json)body.response_format={type:'json_object'};
+  let res;try{res=await fetch('https://models.github.ai/inference/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify(body)})}catch(e){throw{code:'net'}}
+  if(res.status===401||res.status===403)throw{code:'badtoken'};
+  if(res.status===429)throw{code:'rate_limited'};
+  if(!res.ok){let m='';try{m=(await res.json()).error?.message||''}catch(e){}throw{message:'GitHub-KI Fehler '+res.status+(m?': '+m:'')}}
+  const j=await res.json();const text=j.choices?.[0]?.message?.content||'';
+  if(opts.onText)opts.onText({text});return{text};
+}
+async function ask(prompt,opts){const s=await sP;if(s)return s(prompt,opts);const tok=LS.get('ka-ghtok','');if(!tok)throw{code:'none'};return ghAsk(prompt,opts||{},tok)}
+let lastPrompt='';
+function offerCopy(el,prompt){lastPrompt=prompt;const b=mk('button','btn ghost copyp','Prompt kopieren');b.onclick=async()=>{try{await navigator.clipboard.writeText(prompt);b.textContent='Kopiert, jetzt bei Claude einfügen'}catch(e){b.textContent='Kopieren ging nicht'}};el.append(' ',b)}
+const errMsg=e=>e&&e.code==='none'?'Keine KI verbunden. Oben bei „KI einrichten“ deinen GitHub-Token eintragen, oder den Prompt kopieren und bei Claude einfügen.':e&&e.code==='badtoken'?'Token falsch, abgelaufen oder ohne „Models: Read“. Mach oben einen neuen.':e&&e.code==='net'?'GitHub-KI nicht erreichbar. Kopier den Prompt und füg ihn bei Claude ein.':e&&e.code==='not_granted'?'Du hast der Seite den KI-Zugriff nicht erlaubt. Lad neu und erlaube ihn.':e&&e.code==='rate_limited'?'Zu viele Anfragen gerade. Warte kurz und probier nochmal.':'Hat nicht geklappt: '+((e&&e.message)||'unbekannter Fehler');
+const parseJSON=t=>{const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw{message:'Antwort war kein JSON'};return JSON.parse(t.slice(a,b+1))};
+const SMLIST=SMn.join(', ');
+
+/* ---------- Schritt für Schritt ---------- */
+const STEPS=[
+{k:'eindruck',t:'Erster Eindruck',a:'Lies das Gedicht zweimal, einmal laut. Notier spontan: Worum geht es? Was fällt dir sofort auf (Fragen, Ausrufe, Wiederholungen, Bilder)? Wie wirkt es auf dich?',tip:'„Talking to the Text“: Wiederholungen, Fragen und auffällige Wörter direkt im Text markieren und an den Rand schreiben, was dir auffällt.'},
+{k:'einleitung',t:'Einleitung',a:'Schreib 2–4 Sätze mit Textart, Titel, Autor, Entstehungsjahr und Thema.',tip:'Das Gedicht „…“ von … aus dem Jahr … ist ein politisches Gedicht des … . Thema ist …'},
+{k:'sprech',t:'Sprechsituation',a:'Wer spricht (lyrisches Ich, Wir, außenstehender Sprecher)? Wen spricht er an? Was will er erreichen? Mit Versangaben belegen.',tip:'Der Sprecher wendet sich direkt an …, was man an „…“ (V. …) erkennt. Er will erreichen, dass …'},
+{k:'inhalt',t:'Inhalt',a:'Fass jede Strophe in 1–2 Sätzen mit eigenen Worten zusammen. Präsens, nicht Vers für Vers nacherzählen.',tip:'In der ersten Strophe äußert sich der Sprecher … In der zweiten Strophe … Die letzte Strophe …'},
+{k:'form',t:'Form & Aufbau',a:'Bestimm Strophen und Verse, Reimschema, Metrum und Kadenzen. Dann das Wichtigste: Wie wirkt diese Form und wie passt sie zum Inhalt?',tip:'Betonte Silben markieren (X betont, x unbetont). Danach immer weiter mit: „Dadurch wirkt das Gedicht …“'},
+{k:'sprache',t:'Sprachliche Mittel',a:'Finde mindestens 5 Stilmittel. Zu jedem: Zitat mit Vers, Name, Wirkung. Am besten als Tabelle: Textbeleg | Stilmittel | Wirkung.',tip:'Durch die Anapher „…“ (V. …) betont der Sprecher … Dieser Eindruck entsteht dadurch, dass …'},
+{k:'kontext',t:'Historischer Kontext',a:'Ordne das Gedicht in seine Zeit ein. Was war politisch los und wie hängt das mit dem Gedicht zusammen?',tip:'Das Gedicht entstand in einer Zeit politischer Unruhe … Die Literatur des Vormärz engagierte sich … Auch dieses Gedicht lässt sich als Appell verstehen, …'},
+{k:'schluss',t:'Schluss',a:'Fass die wichtigsten Ergebnisse zusammen und nimm kurz Stellung: Was ist dir klar geworden? Ist das Thema heute noch aktuell?',tip:'Zusammenfassend kann man sagen, dass … Mir ist deutlich geworden, dass …'}
+];
+const SOL={
+gutenberg:{
+eindruck:{hl:[1,7,8,10,11,26,28],h:`<p>Es geht um Gutenberg, den Erfinder des Buchdrucks, und um „das freie Wort“. Auffällig: am Anfang lauter Fragen („Kennt ihr …?“), am Ende Ausrufe („Heil ihm …!“). Das Gedicht wirkt feierlich und begeistert, fast wie eine Hymne.</p><p>Offene Frage: Meint „das freie Wort“ nur gedruckte Bücher oder auch Meinungsfreiheit?</p>`},
+einleitung:{h:`<p>Das Gedicht „Gutenbergslied“ von Georg Herwegh entstand 1840 für die Feier zum 400. Jahrestag der Erfindung des Buchdrucks und wurde dort vertont vorgetragen. Es ist ein politisches Gedicht des Vormärz in Liedform. Herwegh preist darin Gutenberg und seine Erfindung und feiert zugleich das freie Wort als Macht, die Lügen besiegt und die Völker verbindet. Damit fordert er indirekt Presse- und Meinungsfreiheit.</p><p class="muted">Drin: Textart, Titel, Autor, Jahr, Thema.</p>`},
+sprech:{hl:[1,7,8,10,11,12,25],h:`<p>Ein Sprecher tritt kaum als Person hervor (nur „mir“, V. 12), wendet sich aber ständig direkt an ein Publikum: „Kennt ihr …“ (V. 1, 7, 8, 10, 11). Adressaten sind die Zuhörer der Gutenbergfeier 1840, im weiteren Sinn alle Bürger.</p><p>Mit Aufforderungen wie „singt mir ein Lied“ (V. 12) und „Dem stimmt ein Loblied an!“ (V. 25) will er sie aktivieren und mitreißen: Sie sollen Gutenberg feiern und sich für das freie Wort begeistern.</p>`},
+inhalt:{h:`<ul><li><b>Strophe 1:</b> Lobpreis des freien Wortes. Es ist mächtig und überall wie Naturgewalten (Sonne, Wogen, Sturm, Tau) und erreicht Arme wie Reiche.</li><li><b>Strophe 2:</b> Das freie Wort als „Zauberschwert“ gegen die Lüge. Erste direkte Huldigung an Gutenberg als „Meister“ und „der Helden Held“, dazu die Aufforderung, ein Lied auf ihn zu singen.</li><li><b>Strophe 3:</b> Die Wahrheit verbreitet sich von Mensch zu Mensch über die ganze Erde und verbindet die Völker.</li><li><b>Strophe 4:</b> Lob auf Gutenberg, der das Wort aus der „stummen Nacht“ befreit und tausendfach vervielfältigt hat. Aufruf zum Loblied und Heil-Rufe auf ihn und jeden freien Mann.</li></ul>`},
+form:{h:`<ul><li>4 Strophen mit je 7 Versen, sehr regelmäßig.</li><li>Reimschema: abab ccb (Kreuzreim, dann Paarreim, der b-Reim kehrt am Strophenende zurück und rundet ab). In Str. 4 ein unreiner Reim: Werk / Berg.</li><li>Metrum: Jambus. V. 1, 3, 5, 6 sind vierhebig, V. 2, 4, 7 dreihebig: „Das MIT der SONne KREIST“.</li><li>Fast nur männliche Kadenzen (Wort, kreist, fort …): kraftvoll, entschlossen.</li></ul><p><b>Wirkung:</b> Die regelmäßige Liedform ist eingängig und zum Singen gedacht (es wurde ja vertont). Das schafft Gemeinschaft und Begeisterung wie bei einer Hymne. Aufbau als Steigerung: Fragen (Str. 1–2), Aussagen (Str. 3), Ausrufe (Str. 4). Die Stimmung wächst von Spannung zu Jubel.</p>`},
+sprache:{h:`<p>Tipp: Klick auf eine Zeile, dann leuchten die Verse links.</p>`,rows:[
+['„Kennt ihr, kennt ihr …“ (V. 1, 8)','Repetitio','eindringlich, fordert Aufmerksamkeit ein',[1,8]],
+['„Kennt ihr …?“ (V. 1, 7, 8, 10, 11)','Anapher, rhetorische Fragen','bezieht das Publikum ein, die Antwort scheint selbstverständlich, also Zustimmung',[1,7,8,10,11]],
+['„Das mit der Sonne kreist? / Das mit den Wogen donnert fort? / Das mit dem Sturme reist?“ (V. 2–4)','Anapher, Parallelismus, Personifikation','das Wort wirkt wie eine Naturgewalt: unaufhaltsam, überall, mächtig',[2,3,4]],
+['„reich wie Tau vom Himmel“ (V. 5)','Vergleich','Bild für Klarheit und ungetrübte Wahrheit, ein Geschenk, das allen zugutekommt',[5]],
+['„An Hütten und Paläste klopft“ (V. 6)','Antithese, Personifikation','das Wort erreicht Arme und Reiche gleichermaßen: Gleichheit aller Stände',[6]],
+['„Zauberschwert, / Dem jede Lüge fällt“ (V. 8–9)','Metapher','gedrucktes Wort als Waffe der Wahrheit im Kampf gegen Lüge und Zensur, fast übernatürliche Kraft',[8,9]],
+['„der Helden Held“ (V. 11)','Hyperbel, Inversion','höchste Steigerung, Gutenberg als größter aller Helden',[11]],
+['„Ein Lied vom guten Waffenschmied, / Ein Lied vom Mann der Welt!“ (V. 13–14)','Anapher, Metapher','Gutenberg schuf die „Waffe“ für den Freiheitskampf, Liedcharakter wird betont',[13,14]],
+['„von Ohr zu Ohr … von Mund zu Mund“ (V. 15–16)','Parallelismus','Verbreitung von Mensch zu Mensch, schnell und ungehindert',[15,16]],
+['„wie Sterne ihren Chor“ (V. 17), „rauscht wie das freie Meer“ (V. 19)','Vergleich','die Wahrheit ist harmonisch, grenzenlos und natürlich',[17,19]],
+['„aus stummer Nacht / Erlöst“ (V. 22–23)','Metapher, Symbol (Nacht)','Zeit vor dem Buchdruck oder unter Zensur = Dunkelheit und Schweigen, Gutenberg wird fast religiös als Erlöser überhöht',[22,23]],
+['„Heil ihm, Heil ihm“ (V. 26)','Repetitio, Ausruf','Jubel und Feierstimmung, hymnischer Schluss',[26]],
+['„Dem Gutenberg, dem besten Berg!“ (V. 27)','Wortspiel mit dem Namen (Steigerung)','verherrlicht ihn, eingängig wie ein Sprechchor',[27]],
+['„frei“ (V. 1, 7, 19, 20, 28)','Leitwort (Wiederholung)','hebt das zentrale Thema Freiheit hervor',[1,7,19,20,28]]]},
+kontext:{h:`<p>Das Gedicht stammt aus dem <b>Vormärz</b> (ca. 1830–1848, die Zeit vor der Märzrevolution 1848). Deutschland war in viele Einzelstaaten zersplittert, die Fürsten regierten autoritär. Seit den Karlsbader Beschlüssen (1819) gab es strenge Zensur von Zeitungen und Büchern.</p><p>Das Bürgertum forderte Pressefreiheit, Meinungsfreiheit, eine Verfassung und nationale Einheit. Die Vormärz-Dichter wie Herwegh, Heine und Weerth schrieben bewusst politisch, um die Leute aufzurütteln.</p><p><b>Bezug:</b> Die Buchdruckfeier 1840 war von diesen Freiheitsbestrebungen geprägt. Herwegh feiert offiziell Gutenberg, meint aber das freie Wort, also eine Kritik an der Zensur. „Völkerbund“ (V. 21) und „Heil jedem freien Mann!“ (V. 28) zeigen das Ziel: Freiheit für alle. Das Gedicht ist ein Appell.</p>`},
+schluss:{h:`<p>Zusammenfassend kann man sagen, dass Herwegh das Buchdruck-Jubiläum nutzt, um für das freie Wort zu werben. Durch die regelmäßige Liedform, die vielen rhetorischen Fragen und die kraftvollen Naturbilder wirkt das Gedicht mitreißend und hymnisch. Hinter dem Lob auf Gutenberg steckt die politische Forderung nach Presse- und Meinungsfreiheit.</p><p>Mir ist deutlich geworden, dass Meinungsfreiheit damals alles andere als selbstverständlich war. Das Thema ist bis heute aktuell, weil es in vielen Ländern immer noch Zensur gibt.</p>`}},
+weber:{
+eindruck:{hl:[3,5,10,15,20,25],h:`<p>Es geht um arme Weber, die voller Wut Deutschland verfluchen. Auffällig: „Wir weben, wir weben!“ am Ende jeder Strophe, drei Flüche, das Bild vom „Leichentuch“. Wirkung: düster, bedrohlich, aggressiv.</p><p>Offene Frage: Wen genau verfluchen sie und warum gerade Gott?</p>`},
+einleitung:{h:`<p>Das Gedicht „Die schlesischen Weber“ von Heinrich Heine entstand 1844, kurz nach dem Aufstand der schlesischen Weber. Es ist ein politisches Gedicht des Vormärz. Thema ist das Elend und die Wut der Weber, die Gott, König und Vaterland verfluchen und den Untergang des alten Deutschlands ankündigen.</p>`},
+sprech:{hl:[1,2,3,23],h:`<p>In V. 1–2 beschreibt ein außenstehender Sprecher die Weber („Sie sitzen am Webstuhl“, V. 2). Ab V. 3 sprechen die Weber selbst als lyrisches „Wir“, es ist also ein Rollengedicht.</p><p>Sie sprechen „Deutschland“ (V. 3) und „Altdeutschland“ (V. 23) direkt an wie eine Person. Indirekt richtet sich das Gedicht an die Leser, also die Bürger, die das Elend erkennen sollen. Absicht: Anklage und Drohung.</p>`},
+inhalt:{h:`<ul><li><b>Strophe 1:</b> Die Weber sitzen ohne Tränen, aber voller Wut am Webstuhl. Sie weben Deutschlands Leichentuch mit einem dreifachen Fluch.</li><li><b>Strophe 2:</b> Fluch gegen Gott: Sie haben in Kälte und Hunger vergeblich gebetet und fühlen sich betrogen.</li><li><b>Strophe 3:</b> Fluch gegen den König der Reichen, der ihnen das letzte Geld nimmt und auf sie schießen lässt.</li><li><b>Strophe 4:</b> Fluch gegen das „falsche Vaterland“, in dem nur Schande gedeiht und jede Hoffnung zerstört wird.</li><li><b>Strophe 5:</b> Die Weber weben unermüdlich weiter am Leichentuch für „Altdeutschland“. Der Untergang wird angekündigt.</li></ul>`},
+form:{hl:[5,10,15,20,25],h:`<ul><li>5 Strophen mit je 5 Versen.</li><li>Reimschema: aabb + Refrain „Wir weben, wir weben!“ (Paarreim mit Kehrreim).</li><li>Metrum unregelmäßig: meist vier Hebungen, dazwischen ein oder zwei unbetonte Silben. Das klingt holprig und hart.</li><li>Rahmen: Str. 1 und 5 (Leichentuch, dreifacher Fluch) umschließen die drei Flüche in Str. 2–4.</li></ul><p><b>Wirkung:</b> Der Refrain wirkt wie der monotone Takt des Webstuhls, die eintönige Arbeit wird hörbar. Gleichzeitig wird er wie ein Kampfruf immer bedrohlicher. Der Paarreim hämmert, die geschlossene Rahmenform zeigt: Das Urteil steht fest.</p>`},
+sprache:{h:`<p>Tipp: Klick auf eine Zeile, dann leuchten die Verse links.</p>`,rows:[
+['„Im düstern Auge keine Träne“ (V. 1)','Ellipse','knapp und hart, die Trauer ist in Wut umgeschlagen',[1]],
+['„fletschen die Zähne“ (V. 2)','Metapher (Tierbild)','die Weber wirken wie gereizte Tiere: Aggression, Gefahr',[2]],
+['„Deutschland, wir weben dein Leichentuch“ (V. 3)','Metapher, Personifikation (Anrede)','das Weben wird zum Totenritual: das alte Deutschland soll sterben',[3,23]],
+['„Wir weben, wir weben!“ (V. 5, 10, 15, 20, 25)','Repetitio als Refrain','Takt des Webstuhls, Monotonie, wachsende Drohung',[5,10,15,20,25]],
+['„Ein Fluch dem …“ (V. 6, 11, 16)','Anapher, Klimax','systematische Abrechnung: Gott, König, Vaterland',[6,11,16]],
+['„gehofft und geharrt“ (V. 8)','Alliteration, Tautologie','betont das lange, vergebliche Warten',[8]],
+['„geäfft, gefoppt und genarrt“ (V. 9)','Alliteration, Tautologie','das Gefühl, verspottet und betrogen worden zu sein',[9]],
+['„dem König, dem König der Reichen“ (V. 11)','Repetitio','betont, dass der König nur auf der Seite der Reichen steht',[11]],
+['„wie Hunde erschießen läßt“ (V. 14)','Vergleich','zeigt die Unmenschlichkeit: Die Weber werden wie Tiere behandelt',[14]],
+['„Schmach und Schande“ (V. 17)','Alliteration','Empörung wird klanglich betont',[17]],
+['„Wo … / Wo … / Wo …“ (V. 17–19)','Anapher','Aufzählung der Missstände, die sich steigern',[17,18,19]],
+['„jede Blume früh geknickt“ (V. 18)','Metapher','Hoffnungen und junges Leben werden früh zerstört',[18]],
+['„Fäulnis und Moder den Wurm erquickt“ (V. 19)','Metapher','der Staat ist verfault, nur Schmarotzer profitieren',[19]],
+['„Altdeutschland“ (V. 23)','Neologismus','Deutschland erscheint schon als veraltet und dem Untergang geweiht',[23]]]},
+kontext:{h:`<p>Im Juni 1844 standen die Weber in Peterswaldau und Langenbielau (Schlesien) auf. Sie waren durch die Industrialisierung (Maschinen, billige Konkurrenz) und Hungerlöhne völlig verarmt. Preußisches Militär schlug den Aufstand nieder, es gab Tote. Diese Massenarmut nannte man <b>Pauperismus</b>, die „soziale Frage“ des Vormärz.</p><p>Heine lebte im Exil in Paris, seine Schriften waren in Deutschland verboten. Das Gedicht erschien 1844 in der Pariser Zeitung „Vorwärts!“.</p><p><b>Starker Punkt für die KA:</b> „Gott, König und Vaterland“ spielt auf den preußischen Wahlspruch „Mit Gott für König und Vaterland“ an. Heine dreht ihn um: Genau diese drei werden verflucht.</p>`},
+schluss:{h:`<p>Zusammenfassend kann man sagen, dass Heine den Webern eine Stimme gibt und ihre Not in eine Anklage gegen Kirche, König und Staat verwandelt. Der hämmernde Refrain und die drastischen Bilder machen das Gedicht zu einer Drohung: Das alte Deutschland wird untergehen.</p><p>Mir ist deutlich geworden, dass politische Lyrik im Vormärz nicht nur Freiheit feiern, sondern auch soziale Ungerechtigkeit scharf anklagen konnte.</p>`}}
+};
+const GUIDE=['gutenberg','weber'];
+let sp=LS.get('ka-sp','gutenberg'),si=LS.get('ka-si',0),seen=LS.get('ka-seen',{});
+if(!GUIDE.includes(sp))sp='gutenberg';
+function drawSP(){
+  $('#spick').innerHTML=GUIDE.map(id=>`<button class="chip" data-p="${id}" aria-pressed="${id===sp}">${esc(POEMS[id].t)} · ${esc(POEMS[id].a)}</button>`).join('');
+  $('#spoem').innerHTML=poemHTML(POEMS[sp]);drawStep();
+}
+function drawStep(){
+  const S=STEPS[si],sol=SOL[sp][S.k],key=`ka-s-${sp}-${S.k}`;
+  $('#snav').innerHTML=STEPS.map((x,i)=>`<button data-i="${i}" class="${i===si?'cur':''} ${seen[sp+x.k]?'seen':''}">${x.t}</button>`).join('');
+  const rows=sol.rows?`<table><thead><tr><th>Textbeleg</th><th>Stilmittel</th><th>Wirkung, Deutung</th></tr></thead><tbody>${sol.rows.map((r,i)=>`<tr data-r="${i}"><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}</tbody></table>`:'';
+  $('#sbox').innerHTML=`<p class="muted" style="margin:0 0 4px">Schritt ${si+1} von ${STEPS.length}</p><h3>${S.t}</h3><p class="task">${S.a}</p><div class="tip"><b>Formulierungshilfe:</b> ${S.tip}</div><textarea id="sta" rows="6" placeholder="Dein Versuch (wird gespeichert)"></textarea><div class="row"><button class="btn ghost" id="bchk">KI-Check meines Versuchs</button><button class="btn" id="bsol">Musterlösung zeigen</button></div><div class="ai" id="sai" hidden></div><div class="sol" id="ssol" hidden><h4>Musterlösung</h4>${sol.h}${rows}</div><div class="nav2"><button class="btn ghost" id="bprev" ${si?'':'disabled'}>Zurück</button><button class="btn ghost" id="bnext" ${si<STEPS.length-1?'':'disabled'}>Nächster Schritt</button></div>`;
+  const ta=$('#sta');ta.value=LS.get(key,'');ta.addEventListener('input',()=>LS.set(key,ta.value));
+  hl($('#spoem'),null);
+}
+$('#spick').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;sp=b.dataset.p;LS.set('ka-sp',sp);drawSP()});
+$('#snav').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;si=+b.dataset.i;LS.set('ka-si',si);drawStep()});
+$('#sbox').addEventListener('click',async e=>{
+  const S=STEPS[si],sol=SOL[sp][S.k];
+  if(e.target.id==='bprev'&&si>0){si--;LS.set('ka-si',si);drawStep();$('#sbox').scrollIntoView({block:'nearest'})}
+  else if(e.target.id==='bnext'&&si<STEPS.length-1){si++;LS.set('ka-si',si);drawStep();$('#sbox').scrollIntoView({block:'nearest'})}
+  else if(e.target.id==='bsol'){const s=$('#ssol');s.hidden=!s.hidden;e.target.textContent=s.hidden?'Musterlösung zeigen':'Musterlösung verstecken';if(!s.hidden){seen[sp+S.k]=1;LS.set('ka-seen',seen);$('#snav').querySelector(`[data-i="${si}"]`).classList.add('seen');hl($('#spoem'),sol.hl||null)}else hl($('#spoem'),null)}
+  else if(e.target.id==='bchk'){
+    const mine=$('#sta').value.trim(),out=$('#sai');out.hidden=false;
+    if(mine.length<15){out.textContent='Schreib erst einen eigenen Versuch, dann kann ich ihn checken.';return}
+    const b=e.target;b.disabled=true;out.textContent='Denkt nach …';
+    const tmp=document.createElement('div');tmp.innerHTML=sol.h+(sol.rows?sol.rows.map(r=>r.slice(0,3).join(' | ')).join('\n'):'');
+    const prompt=`Du bist Deutschlehrkraft in Klasse 10 und gibst einem Schüler kurzes Feedback zu EINEM Schritt seiner Gedichtinterpretation.\n\nGEDICHT:\n${poemText(POEMS[sp])}\n\nSCHRITT: ${S.t}\nAUFGABE: ${S.a}\n\nMUSTERLÖSUNG (nur für dich, nicht komplett verraten):\n${tmp.textContent}\n\nVERSUCH DES SCHÜLERS:\n${mine}\n\nGib Feedback auf Deutsch, max. 6 Sätze, locker und direkt wie ein ehrlicher Kumpel, der sich auskennt. Keine Emojis, kein Markdown. Sag: was passt, was fachlich falsch ist (z. B. falsch benanntes Stilmittel, Beschreibung ohne Deutung, fehlende Versangabe), und was konkret noch fehlt. Wenn es gut ist, sag das klar. Gib am Ende eine Schulnote für diesen Schritt (1–6).`;
+    try{await ask(prompt,{modelTier:'default',onText:({text})=>{out.textContent=text}})}catch(err){out.textContent=errMsg(err);if(err&&err.code!=='rate_limited')offerCopy(out,prompt)}
+    b.disabled=false}
+  else{const tr=e.target.closest('tr[data-r]');if(tr&&sol.rows){$('#sbox').querySelectorAll('tr.on').forEach(x=>x.classList.remove('on'));tr.classList.add('on');hl($('#spoem'),sol.rows[+tr.dataset.r][3])}}
+});
+drawSP();
+
+/* ---------- Selbst analysieren ---------- */
+const OWN=['hunger','zensor','truemmer','gutenberg','weber'];
+let op=LS.get('ka-op','hunger'),files=[];
+function drawOP(){
+  const P=allPoems();if(!P[op])op='hunger';
+  const extra=LS.get('ka-extra',[]);
+  $('#opick').innerHTML=[...OWN.map(id=>P[id]),...extra].map(p=>{const id=p.id||Object.keys(POEMS).find(k=>POEMS[k]===p);return `<button class="chip" data-p="${esc(id)}" aria-pressed="${id===op}">${esc(p.t)}${p.ki?' (KI)':''}</button>`}).join('');
+  $('#opoem').innerHTML=poemHTML(P[op])+(P[op].id?`<div class="row"><button class="btn ghost" id="bdel">Dieses Gedicht entfernen</button></div>`:'');
+  $('#otext').value=LS.get('ka-o-'+op,'');
+  drawRes(LS.get('ka-res-'+op,null));
+  $('#ost').textContent='';
+}
+$('#opick').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;op=b.dataset.p;LS.set('ka-op',op);drawOP()});
+$('#opoem').addEventListener('click',e=>{if(e.target.id!=='bdel')return;LS.set('ka-extra',LS.get('ka-extra',[]).filter(p=>p.id!==op));op='hunger';LS.set('ka-op',op);drawOP()});
+$('#otext').addEventListener('input',()=>LS.set('ka-o-'+op,$('#otext').value));
+$('#bgen').addEventListener('click',()=>{$('#pgen').hidden=!$('#pgen').hidden;$('#pown').hidden=true});
+$('#bown').addEventListener('click',()=>{$('#pown').hidden=!$('#pown').hidden;$('#pgen').hidden=true});
+function addPoem(p){const ex=LS.get('ka-extra',[]);ex.push(p);LS.set('ka-extra',ex);op=p.id;LS.set('ka-op',op);drawOP()}
+$('#bosave').addEventListener('click',()=>{
+  const raw=$('#ox').value.trim();if(!raw){$('#ox').focus();return}
+  const s=raw.split(/\n\s*\n/).map(b=>b.split('\n').map(l=>l.trim()).filter(Boolean)).filter(b=>b.length);
+  addPoem({id:'e'+Date.now(),t:$('#ot').value.trim()||'Ohne Titel',a:$('#oa').value.trim()||'unbekannt',j:$('#oj').value.trim(),s,src:'Selbst eingefügt.'});
+  ['#ot','#oa','#oj','#ox'].forEach(x=>$(x).value='');$('#pown').hidden=true});
+const EP={vormaerz:['im Stil des Vormärz','um 1840: Zensur, Pressefreiheit, Armut der Arbeiter oder Weber, Fürstenwillkür, Wunsch nach Einheit und Freiheit. Mit Reim und möglichst regelmäßigem Metrum, appellativ, gern mit Anrede („ihr“) oder Wir-Sprecher.','Vormärz'],
+nachkrieg:['im Stil der Nachkriegslyrik','um 1947: Trümmer, Hunger, Schuld, Erinnerung, Warnung vor einem neuen Krieg. Schlichte, karge Sprache („Kahlschlag“), meist ohne Reim, freie Verse, Wir-Sprecher.','Nachkriegsliteratur'],
+heute:['als politisches Gedicht von heute','Gegenwart: Klimakrise, Social Media und Fake News, Krieg in Europa oder Demokratie. Darf modern klingen, Reim optional.','Gegenwart']};
+$('#bgo').addEventListener('click',async e=>{
+  const k=$('#gep').value,[stil,desc,ep]=EP[k],b=e.target,st=$('#gst');b.disabled=true;st.textContent='Schreibt ein Gedicht …';
+  const prompt=`Schreib ein NEUES, eigenes politisches Gedicht zum Üben einer Gedichtanalyse in Klasse 10. Kein bekanntes Gedicht nachschreiben oder zitieren.\nStil: ${stil}, ${desc}\nLänge: 3 bis 4 Strophen mit je 4 bis 6 Versen.\nEs braucht ein klares politisches Anliegen und mindestens 6 gut erkennbare Stilmittel, vor allem aus dieser Liste: ${SMLIST}.\nAntworte NUR mit JSON, ohne Markdown, genau so: {"titel":"...","jahr":"fiktiv, z. B. 1843","strophen":[["Vers","Vers"],["Vers","Vers"]]}`;
+  try{const r=await ask(prompt,{modelTier:'default',json:true});const j=parseJSON(r.text);
+    if(!Array.isArray(j.strophen)||!j.strophen.length)throw{message:'Gedicht unvollständig'};
+    const s=j.strophen.map(x=>(Array.isArray(x)?x:[]).map(String).filter(Boolean)).filter(x=>x.length);
+    addPoem({id:'g'+Date.now(),t:String(j.titel||'Ohne Titel'),a:'KI-generiert',j:`${stil}${j.jahr?' (fiktiv '+String(j.jahr).replace(/[^0-9]/g,'').slice(0,4)+')':''}`,ki:1,ep,s,src:'Von einer KI für dich erzeugt.'});
+    st.textContent='';$('#pgen').hidden=true}catch(err){st.textContent=errMsg(err)}
+  b.disabled=false});
+
+/* Fotos */
+async function shrink(f){const bmp=await createImageBitmap(f);const k=Math.min(1,1800/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+function drawThumbs(){const t=$('#othumbs');t.innerHTML='';files.forEach((f,i)=>{const d=mk('div','thumb');const im=mk('img');im.src=f.url;im.alt='Heftseite '+(i+1);const x=mk('button',null,'×');x.setAttribute('aria-label','Foto entfernen');x.onclick=()=>{URL.revokeObjectURL(f.url);files.splice(i,1);drawThumbs()};d.append(im,x);t.append(d)})}
+$('#ofile').addEventListener('change',async e=>{for(const f of e.target.files){try{const b=await shrink(f);files.push({blob:b,url:URL.createObjectURL(b)})}catch(err){$('#ost').textContent='Ein Foto ließ sich nicht lesen. Probier JPG oder einen Screenshot.'}}e.target.value='';drawThumbs()});
+
+const KRIT=[['Einleitung',10],['Sprechsituation',10],['Inhalt',15],['Form & Aufbau mit Wirkung',15],['Sprachliche Mittel mit Wirkung',25],['Historischer Kontext',10],['Schluss',5],['Belege & Zitierweise',5],['Ausdruck & Rechtschreibung',5]];
+const note=p=>p>=92?'1':p>=81?'2':p>=67?'3':p>=50?'4':p>=30?'5':'6';
+$('#bgrade').addEventListener('click',async e=>{
+  const P=allPoems()[op],txt=$('#otext').value.trim(),st=$('#ost'),b=e.target;
+  if(txt.length<40&&!files.length){st.textContent='Schreib erst deine Analyse oder lad Fotos aus dem Heft hoch.';return}
+  const s=await sP;
+  if(s&&files.length){let lim=null;try{lim=await s.limits()}catch(x){}if(!lim||!lim.images){st.textContent='Fotos kann die KI hier gerade nicht lesen. Tipp den Text bitte ab.';return}}
+  b.disabled=true;st.textContent='KI liest und bewertet … dauert etwa eine Minute.';
+  const prompt=`Du bist eine strenge, aber faire Deutschlehrkraft in Klasse 10 und bewertest eine Gedichtinterpretation wie in einer Klassenarbeit.
+
+So hat die Klasse es gelernt:
+- Einleitung: Textart, Titel, Autor/in, Entstehungsjahr, Thema
+- Hauptteil: Sprechsituation (Sprecher, Adressat, Absicht); Inhalt strophenweise mit eigenen Worten; Form und Aufbau (Strophen, Reimschema, Metrum, Kadenzen) UND ihre Wirkung; sprachliche Mittel benennen UND deuten; Entstehungszeit/Epoche einbeziehen (${P.ep||'Epoche passend bestimmen'})
+- Schluss: Ergebnisse zusammenfassen, Stellung nehmen
+- Jede Aussage mit Zitat und Versangabe belegen, z. B. „…“ (V. 3). Beschreibung und Deutung schlüssig verbinden.
+Stilmittel aus dem Unterricht: ${SMLIST}. Andere korrekt benannte Stilmittel sind auch in Ordnung.
+
+GEDICHT:
+${poemText(P)}
+
+SCHÜLERTEXT:
+${txt||'(kein getippter Text, siehe Fotos)'}
+${files.length?`\nDazu ${files.length} Foto(s) aus dem Heft. Lies die Handschrift sorgfältig. Unleserliches markierst du mit [unleserlich]. Bewerte getippten Text und Fotos zusammen als eine Arbeit.`:''}
+
+Bewertung mit ganzzahligen Punkten:
+${KRIT.map(([n,m])=>`- ${n}: max ${m}`).join('\n')}
+Fehlt ein Teil komplett, gibt es dafür 0 Punkte. Falsch benannte Stilmittel klar sagen. Nur beschrieben, nicht gedeutet: Punktabzug. Fehlende Versangaben: Abzug bei Belege. Ist der Text gar keine Gedichtanalyse oder leer, überall 0 und im Fazit sagen.
+Kommentare auf Deutsch, kurz, direkt und ehrlich wie ein guter Nachhilfelehrer. Kein Markdown, keine Emojis.
+
+Antworte NUR mit JSON in genau diesem Format:
+{"abschrift":"nur bei Fotos: dein gelesener Text, gekürzt auf max. 600 Zeichen, sonst leer","kriterien":[{"name":"Einleitung","punkte":0,"max":10,"kommentar":"1 Satz"}],"staerken":["..."],"verbesserungen":["konkret, was fehlt oder besser geht"],"fehler":[{"zitat":"Stelle aus dem Schülertext","problem":"was falsch ist","besser":"verbesserte Formulierung"}],"stilmittel_check":[{"stelle":"Zitat aus dem Gedicht","genannt":"was der Schüler gesagt hat","urteil":"richtig|falsch|ungenau","erklaerung":"kurz"}],"fazit":"2-3 Sätze"}
+Die kriterien-Liste enthält alle ${KRIT.length} Kriterien in genau dieser Reihenfolge.`;
+  try{const r=await ask(prompt,{modelTier:'complex',json:true,images:files.length?files.map(f=>f.blob):undefined,onText:({text})=>{st.textContent=`KI bewertet … (${text.length} Zeichen)`}});
+    const j=parseJSON(r.text);LS.set('ka-res-'+op,j);drawRes(j);st.textContent='';$('#ores').scrollIntoView({behavior:'smooth',block:'start'})}
+  catch(err){st.textContent=errMsg(err);if(err&&err.code!=='rate_limited')offerCopy(st,prompt+(files.length?'\n\n(Ich lade die Fotos aus meinem Heft hier mit hoch.)':''))}
+  b.disabled=false});
+
+function drawRes(j){
+  const box=$('#ores');box.innerHTML='';if(!j||!Array.isArray(j.kriterien)){box.hidden=true;return}box.hidden=false;
+  const crit=KRIT.map(([n,m],i)=>{const k=j.kriterien[i]||{};return{n,m,p:Math.max(0,Math.min(m,parseInt(k.punkte)||0)),c:k.kommentar||''}});
+  const sum=crit.reduce((a,c)=>a+c.p,0);
+  const head=mk('div','reshead');const g=mk('div','grade',note(sum));const hd=mk('div');hd.append(mk('h3',null,`${sum} von 100 Punkten · Note ca. ${note(sum)}`));hd.append(mk('p',null,j.fazit||''));head.append(g,hd);
+  const body=mk('div','resbody');
+  const cl=mk('div','crit');crit.forEach(c=>{const r=mk('div','cr');r.append(mk('b',null,c.n),mk('span',null,`${c.p}/${c.m}`));const bar=mk('div','bar');const i=mk('i');i.style.width=(c.p/c.m*100)+'%';bar.append(i);r.append(bar);if(c.c)r.append(mk('span','c',c.c));cl.append(r)});
+  body.append(cl);
+  const list=(t,a)=>{if(!Array.isArray(a)||!a.length)return;const d=mk('div');d.append(mk('h4',null,t));const u=mk('ul');a.forEach(x=>u.append(mk('li',null,String(x))));d.append(u);body.append(d)};
+  list('Das war gut',j.staerken);list('Das musst du verbessern',j.verbesserungen);
+  if(Array.isArray(j.stilmittel_check)&&j.stilmittel_check.length){const d=mk('div');d.append(mk('h4',null,'Stilmittel-Check'));const u=mk('ul');j.stilmittel_check.forEach(s=>{const li=mk('li');li.append(mk('b',null,`${s.urteil||''}: `),document.createTextNode(`${s.stelle||''} als „${s.genannt||''}“. ${s.erklaerung||''}`));u.append(li)});d.append(u);body.append(d)}
+  if(Array.isArray(j.fehler)&&j.fehler.length){const d=mk('div');d.append(mk('h4',null,'Konkrete Stellen'));j.fehler.forEach(f=>{const x=mk('div','fix');x.append(mk('div','z',`„${f.zitat||''}“`),mk('div',null,f.problem||''),mk('div','b','Besser: '+(f.besser||'')));d.append(x)});body.append(d)}
+  if(j.abschrift){const d=mk('details');d.append(mk('summary',null,'Was die KI aus deinem Heft gelesen hat'),mk('p','muted',j.abschrift));body.append(d)}
+  box.append(head,body);
+}
+drawOP();
+
+/* ---------- KI-Einrichtung (nur außerhalb von Claude) ---------- */
+const kiState=()=>{const t=LS.get('ka-ghtok','');$('#kisum').textContent=t?'KI verbunden über GitHub Models (Token ändern)':'KI einrichten (für Bewertung und KI-Check)'};
+sP.then(s=>{if(s)return;$('#kibar').hidden=false;kiState();if(!LS.get('ka-ghtok',''))$('#kidet').open=false});
+$('#toksave').addEventListener('click',()=>{const v=$('#tok').value.trim();if(!v)return;LS.set('ka-ghtok',v);$('#tok').value='';kiState();$('#kidet').open=false});
+$('#tokdel').addEventListener('click',()=>{LS.set('ka-ghtok','');try{localStorage.removeItem('ka-ghtok')}catch(e){}kiState()});
+
+/* ---------- Tabs, Countdown ---------- */
+function show(v){if(!['ueben','schritt','selbst'].includes(v))v='ueben';document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v))}
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;location.hash=t.dataset.v});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+const now=new Date(),ka=new Date(2026,11,16),d=Math.round((new Date(ka.getFullYear(),ka.getMonth(),ka.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+const cEl=$('#count');if(d>=0){cEl.hidden=false;cEl.innerHTML=d===0?'<b>Heute</b>KA, viel Erfolg':`<b>${d}</b>${d===1?'Tag':'Tage'} bis zur KA`}
+}
+</script>
+</body>
+</html>
