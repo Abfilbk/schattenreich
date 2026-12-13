@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Englisch-KA: One of Us Is Lying</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700&display=swap">
+<style>
+:root{
+  /* layout: worksheet. Mono labels, newspaper clipping for the article, teacher's red pen only for corrections */
+  --paper:#fffdf7; --ink:#1b1a2e; --soft:#5d5b70; --rule:#e4dfd2; --blue:#3355ff; --pen:#e5322a; --ok:#14935a; --clip:#fff4c7; --sun:#ffd23f; --mint:#d8f6e6; --sky:#e3e9ff; --coral:#ff7a59;
+  --head:'Archivo Narrow','Arial Narrow',sans-serif; --text:'Archivo',system-ui,sans-serif; --news:'Newsreader',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15142a;--ink:#f1effa;--soft:#aaa7c2;--rule:#34324f;--blue:#8ea4ff;--pen:#ff6a5f;--ok:#5fd19a;--clip:#2b2740;--sun:#ffd23f;--mint:#173a2c;--sky:#232a55;--coral:#ff9a7f;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#15142a;--ink:#f1effa;--soft:#aaa7c2;--rule:#34324f;--blue:#8ea4ff;--pen:#ff6a5f;--ok:#5fd19a;--clip:#2b2740;--sun:#ffd23f;--mint:#173a2c;--sky:#232a55;--coral:#ff9a7f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16.5px;line-height:1.55}
+main{max-width:780px;margin:0 auto;padding:20px 16px 72px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--head);font-weight:700;text-wrap:balance;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:40px;text-transform:uppercase;color:var(--blue)}
+h1 span{background:linear-gradient(transparent 62%,var(--sun) 62%);color:var(--ink);padding:0 2px}
+h2{font-size:26px}
+h3{font-size:20px}
+p{margin:0}
+a{color:var(--blue)}
+.sub{color:var(--soft)}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;gap:12px;border-bottom:4px solid var(--sun);padding-bottom:6px;margin-bottom:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);overflow-x:auto}
+.tab{padding:10px 14px 9px;background:none;border:none;border-bottom:3px solid transparent;font-family:var(--head);font-size:18px;font-weight:700;color:var(--soft);white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue);background:var(--sky)}
+.tab:hover{color:var(--ink)}
+.card{border-top:1px solid var(--rule);padding:14px 0 0;display:flex;flex-direction:column;gap:10px}
+.article{background:var(--clip);border:none;padding:18px 18px 14px;box-shadow:4px 4px 0 var(--sun);transform:rotate(-.4deg)}
+.article h3{font-family:var(--news);font-weight:700;font-size:28px;line-height:1.1;letter-spacing:0}
+.article .src{font-family:var(--mono);font-size:12px;color:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0}
+.article .body{font-family:var(--news);font-size:17px;line-height:1.5}
+.article .body p{margin:0 0 9px;text-indent:1.2em}
+.article .body p:first-child{text-indent:0}
+@media (min-width:680px){.article .body{columns:2;column-gap:26px;column-rule:1px solid var(--rule)}}
+.quote{font-family:var(--news);font-size:21px;line-height:1.35;padding:2px 0 2px 14px;border-left:4px solid var(--coral)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.primary{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:999px;padding:9px 18px;font-weight:600;box-shadow:0 3px 0 #1b2f99}
+.primary:hover{background:#2443e6}
+.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #1b2f99}
+.secondary{background:var(--paper);border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:9px 16px;font-weight:600}
+.secondary:hover{color:var(--blue);border-color:var(--blue)}
+.primary:disabled,.secondary:disabled{opacity:.35;cursor:default}
+textarea{width:100%;min-height:170px;font-family:var(--text);font-size:16.5px;line-height:28px;padding:6px 12px 12px;color:var(--ink);border:1px solid var(--rule);resize:vertical;
+  background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);background-attachment:local;background-position:0 6px}
+select,input[type=password]{font:inherit;background:var(--sky);color:var(--ink);border:1px solid var(--blue);border-radius:8px;padding:8px 10px}
+.count{font-family:var(--mono);font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dot{border:none;border-radius:8px;background:var(--sky);padding:8px 0;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--soft)}
+.dot.done{color:var(--ok);background:var(--mint)}
+.dot.done::after{content:" ✓"}
+.dot.on{background:var(--blue);color:#fff}
+.guide ul{margin:0;padding-left:18px}
+.guide li{margin:2px 0}
+.guide li::marker{content:"□  ";font-family:var(--mono);color:var(--blue)}
+.phrases{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.phrase{font-family:var(--news);font-size:16px;font-style:italic;padding:3px 10px;background:var(--sky);border:none;border-radius:6px;text-align:left;color:var(--blue)}
+.phrase:hover{background:var(--sun);color:#1b1a2e}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.fb{border-top:none;border-left:2px solid var(--pen);padding:4px 0 4px 16px}
+.fb .label{color:var(--pen)}
+.fb.g1{border-left-color:var(--ok);background:var(--mint);padding:10px 12px 10px 16px} .fb.g1 .label{color:var(--ok)}
+.grade{font-family:var(--news);font-style:italic;font-weight:700;font-size:22px;color:var(--pen);border:2px solid var(--pen);border-radius:50%;width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center;transform:rotate(-8deg);flex:none}
+.fb.g1 .grade{color:var(--ok);border-color:var(--ok)}
+.fb ul{margin:2px 0 0;padding-left:18px}
+.better{white-space:pre-wrap;font-family:var(--news);font-size:17px;background:var(--clip);padding:10px 12px;border:1px solid var(--rule)}
+.notice{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--clip);border-radius:8px;padding:8px 12px}
+.busy{font-family:var(--mono);font-size:13px;color:var(--soft)}
+.busy::after{content:"_";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.timer{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
+.kibar{background:var(--sky);border-radius:10px;padding:10px 14px}
+.kibar summary{font-weight:600;cursor:pointer}
+.kibar ol{margin:8px 0;padding-left:20px}
+.kibar input{flex:1 1 240px}
+mark.hl{color:#1b1a2e;border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+mark.y{background:#ffe066} mark.g{background:#a8ecbd} mark.p{background:#ffbfd6} mark.b{background:#c3d0ff}
+.hlhint{font-size:13px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hlclear{background:none;border:none;color:var(--blue);font-size:13px;font-weight:600;padding:2px 0;text-decoration:underline}
+.hlbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;box-shadow:0 8px 24px rgba(20,20,60,.22);z-index:50}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--rule);padding:0}
+.sw.y{background:#ffe066}.sw.g{background:#a8ecbd}.sw.p{background:#ffbfd6}.sw.b{background:#c3d0ff}
+.article .body{-webkit-user-select:text;user-select:text}
+footer{border-top:4px solid var(--sun);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+footer a{font-weight:600}
+[hidden]{display:none!important}
+@media (max-width:420px){h1{font-size:32px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker"><span>Englisch · Klassenarbeit</span><span>One of Us Is Lying</span></div>
+  <h1>Outline, Compare, <span>Quote</span></h1>
+  <p class="sub" style="margin-top:8px">Drei Aufgaben, wie in der Arbeit: Artikel zusammenfassen, mit dem Roman vergleichen, ein Zitat auf eine Figur beziehen. Du schreibst auf Englisch, Erklärungen und Korrektur kommen auf Deutsch.</p>
+</header>
+
+<div class="kibar" id="kibar" hidden>
+  <details id="kidet"><summary id="kisum">KI einrichten (für Aufgaben und Korrektur)</summary>
+    <p style="margin-top:8px">Die Seite nutzt GitHub Models. Wenn du bei der Deutsch-KA schon einen Token eingetragen hast, ist er hier automatisch da. Sonst:</p>
+    <ol>
+      <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> öffnen</li>
+      <li>Name z. B. „ka-lernen“, Ablauf 30 Tage</li>
+      <li>Unter <b>Permissions</b> bei <b>Models</b> auf <b>Read-only</b> stellen, sonst nichts</li>
+      <li>„Generate token“, kopieren, hier einfügen</li>
+    </ol>
+    <div class="row"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_..." aria-label="GitHub-Token"><button class="primary" id="toksave">Speichern</button><button class="secondary" id="tokdel">Löschen</button></div>
+    <p class="sub" style="margin-top:8px;font-size:14px">Der Token bleibt nur in diesem Browser und landet nicht im Code auf GitHub. Gib ihn niemandem.</p>
+  </details>
+</div>
+
+<div class="tabs" role="tablist">
+  <button class="tab" role="tab" id="t1" aria-selected="true">1 Üben</button>
+  <button class="tab" role="tab" id="t2" aria-selected="false">2 Schritt für Schritt</button>
+  <button class="tab" role="tab" id="t3" aria-selected="false">3 Probearbeit</button>
+</div>
+<p class="notice" id="aiNote">Korrektur wird verbunden. Die eingebauten Artikel gehen schon.</p>
+
+<!-- PART 1 -->
+<section id="p1" style="display:flex;flex-direction:column;gap:14px">
+  <div class="card">
+    <h2>Einzelne Aufgaben üben</h2>
+    <p class="sub">Such dir eine Aufgabenart aus. Du bekommst eine kurze Aufgabe, schreibst deine Antwort und kriegst sie korrigiert zurück.</p>
+    <div class="row">
+      <label for="kind">Aufgabenart</label>
+      <select id="kind">
+        <option value="intro">Einleitungssatz für eine Outline</option>
+        <option value="outline">Outline: Hauptpunkte eines kurzen Artikels</option>
+        <option value="compare">Vergleich: Artikel und Buch</option>
+        <option value="quote">Zitat auf eine Figur beziehen</option>
+        <option value="facts">Buchwissen: Belege aus dem Buch finden</option>
+      </select>
+      <button class="primary" id="gen1">Neue Aufgabe</button>
+    </div>
+    <div class="row">
+      <label for="qm1">Zitate</label>
+      <select id="qm1"><option value="mix">gemischt</option><option value="book">nur aus dem Buch</option><option value="famous">nur bekannte Zitate</option></select>
+    </div>
+  </div>
+  <div id="task1" hidden style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+
+<!-- PART 2 -->
+<section id="p2" hidden style="display:flex;flex-direction:column;gap:14px">
+  <div class="card">
+    <h2>Den Aufsatz Schritt für Schritt schreiben</h2>
+    <p class="sub">Lies zuerst den Artikel. Dann schreibst du den Aufsatz in sieben Teilen. Bei jedem Teil steht, was rein muss, und du kannst ihn prüfen lassen, bevor du weitermachst.</p>
+    <div class="row">
+      <button class="secondary" id="mat2a">Eingebauter Artikel 1</button>
+      <button class="secondary" id="mat2b">Eingebauter Artikel 2</button>
+      <button class="primary" id="mat2ai">Neues Material von der KI</button>
+      <button class="secondary" id="mat2q">Anderes Zitat aus dem Buch</button>
+    </div>
+  </div>
+  <div id="material2"></div>
+  <div class="steps" id="dots"></div>
+  <div class="card guide" id="guide"></div>
+  <div class="card">
+    <label class="label" for="ans2">Dein Text für diesen Schritt (Englisch)</label>
+    <textarea id="ans2" placeholder="Write here …"></textarea>
+    <div class="row"><span class="count" id="cnt2"></span></div>
+    <div class="row">
+      <button class="primary" id="check2">Prüfen</button>
+      <button class="secondary" id="prev2">Zurück</button>
+      <button class="secondary" id="next2">Weiter</button>
+    </div>
+  </div>
+  <div id="fb2"></div>
+  <div class="card" id="full2" hidden>
+    <h3>Dein ganzer Aufsatz</h3>
+    <div class="better" id="fullText"></div>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section id="p3" hidden style="display:flex;flex-direction:column;gap:14px">
+  <div class="card">
+    <h2>Probearbeit</h2>
+    <p class="sub">Eine komplette Arbeit mit neuem Artikel und Zitat, ohne Hilfen. Wenn du abgibst, bekommst du eine Note und eine Korrektur für jede Aufgabe.</p>
+    <div class="row">
+      <label for="mins">Zeit</label>
+      <select id="mins"><option value="0">ohne Timer</option><option value="45">45 Minuten</option><option value="60">60 Minuten</option><option value="90" selected>90 Minuten</option></select>
+      <label for="qm3">Zitat</label>
+      <select id="qm3"><option value="mix">zufällig</option><option value="book">aus dem Buch</option><option value="famous">bekanntes Zitat</option></select>
+      <button class="primary" id="gen3">Probearbeit erstellen</button>
+    </div>
+  </div>
+  <div id="exam3" hidden style="display:flex;flex-direction:column;gap:14px">
+    <div class="row"><span class="timer" id="timer"></span></div>
+    <div id="material3"></div>
+    <div id="tasks3" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="row"><button class="primary" id="submit3">Abgeben und bewerten lassen</button></div>
+    <div id="fb3" style="display:flex;flex-direction:column;gap:14px"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="label" style="width:100%">Andere Klassenarbeit</span>
+  <a href="../deutsch-ka/">Deutsch-KA: Gedichtanalyse lernen</a>
+</footer>
+</main>
+<div id="hlbar" class="hlbar" role="toolbar" aria-label="Textstelle markieren" hidden>
+  <span class="label">Markieren</span>
+  <button class="sw y" data-c="y" aria-label="Gelb markieren"></button>
+  <button class="sw g" data-c="g" aria-label="Grün markieren"></button>
+  <button class="sw p" data-c="p" aria-label="Rosa markieren"></button>
+  <button class="sw b" data-c="b" aria-label="Blau markieren"></button>
+</div>
+
+<script>
+/* ---------- book knowledge for the AI (own summary, no book text) ---------- */
+var BOOK = "Novel: 'One of Us Is Lying' by Karen M. McManus (2017), YA mystery, Bayview High, California. Five students land in detention with teacher Mr. Avery because phones that are not theirs were planted in their bags: Bronwyn Rojas (straight-A 'brain', wants Yale, Colombian-American father, younger sister Maeve survived leukemia), Addy Prentiss (pretty homecoming princess, defined by boyfriend Jake Riordan, controlling mother, sister Ashton), Cooper Clay (star baseball pitcher from Mississippi, pressured by his father 'Pop', grandmother Nonny), Nate Macauley (drug dealer on probation, alcoholic father, mother he claims is dead) and Simon Kelleher (creator of the gossip app 'About That', which exposes classmates' secrets). Simon drinks water from a cup, has a peanut allergy attack and dies; all EpiPens are missing. Police find Simon's unpublished post with a secret about each of the four: Bronwyn stole chemistry tests to keep perfect grades; Addy cheated on Jake with TJ; Cooper allegedly uses steroids (fake - the real secret, later revealed, is that he is gay and dating Kris); Nate is dealing again. They become suspects ('the Bayview Four'), a Tumblr 'About This' claims to be the killer, the media (Mikhail Powers Investigates) hype the case. Consequences: Addy confesses to Jake, he dumps her, her friends drop her, she cuts her hair and slowly becomes independent with help of Ashton; Cooper is outed by the investigation, bullied, his father struggles to accept it; Bronwyn admits her cheating, falls for Nate; Nate is arrested after evidence is planted in his locker. The four work together; Bronwyn finds out Simon paid two boys to stage a car crash as distraction. Kris realises Simon killed himself and framed the four as a 'creative' revenge (his version of a school shooting, fuelled by online forums, depression, feeling invisible, 'aggrieved entitlement'). Jake was his accomplice (Simon used Addy's secret to recruit him) and kept the Tumblr going; Janae, Simon's friend, knew and planted evidence on Nate instead of Addy. Addy records Jake, he attacks her in the woods, Cooper saves her, Jake is arrested, Nate is freed. Ending: Cooper chooses college and is open about Kris, Addy moves in with Ashton, Bronwyn apologises publicly for cheating, Nate and Bronwyn get a second chance. Themes: stereotypes vs real identity, secrets and lies, peer pressure and parental pressure, gossip and social media, cyberbullying, media trial / prejudice, privacy and outing, control in relationships, friendship.";
+
+var RULES = "If a quote comes from the novel, its context (qctx) is given; use it to check whether the student explains the situation correctly. Exam format (German secondary school, English class): Task 1 'Outline': introductory sentence with type of text, title, author, source, date and topic, then main points in present tense, own words, neutral, no quotations, no own opinion, about one third of the original length. Task 2 'Compare': short intro naming both texts and the aspect, then point-by-point similarities and differences with concrete evidence from the novel (events, characters, chapters), linking words (whereas, similarly, in contrast, both), conclusion. Task 3 'Explain the quote and relate it to a character': explain the meaning in own words, choose a fitting character, give concrete evidence from the novel, show how the quote applies or not, short evaluation/conclusion.";
+
+/* ---------- built-in materials (original practice texts) ---------- */
+var BUILT = [
+ {headline:"Anonymous Gossip App Divides Ohio High School", source:"The Columbus Courier", author:"Megan Hart", date:"March 4, 2025",
+  body:["Students at Lincoln Ridge High School in Ohio have been asked by their principal to delete an anonymous gossip app called 'Whisper Wall' after a series of posts about students' private lives spread across the school.",
+  "The app allows users to post rumors without giving their names. According to the school counselor, at least six students have asked for help in the past month because of posts about their relationships, their families or their grades. One sixteen-year-old girl, who did not want to be named, said she stopped coming to school for a week after a post claimed she had cheated on a test. 'Nobody asked if it was true,' she said. 'Everybody just believed it.'",
+  "Some students defend the app. They say it reveals things adults ignore and that people who have nothing to hide have nothing to fear. Others say it has created a climate of fear in which students watch what they say and trust no one.",
+  "The school has now started a program on online responsibility. Experts warn that bans alone rarely work. 'Teenagers need to learn why spreading rumors hurts real people,' said psychologist Dr. Alan Brooks. 'Otherwise the next app will simply replace the old one.'"],
+  quote:"Three may keep a secret, if two of them are dead.", qauthor:"Benjamin Franklin"},
+ {headline:"Pressure to Perform: Student Athletes Speak Out", source:"Weekly Sports Review", author:"Daniel Ortiz", date:"October 12, 2025",
+  body:["More and more high school athletes in the United States say that pressure from parents, coaches and scouts is damaging their mental health, a new survey by a national youth sports organization shows.",
+  "Of more than 2,000 student athletes asked, almost half said they felt that their value as a person depended on their performance. Many reported that parents had planned their sporting careers for years and that a single bad game could lead to arguments at home.",
+  "Jordan Lee, a 17-year-old baseball player from Texas, said he hid a shoulder injury for months because scouts were watching. 'You feel like you are not allowed to be anything except the athlete everybody expects,' he explained. Others described keeping parts of their private lives secret because they feared losing support from teammates or sponsors.",
+  "Experts call on schools and families to treat young athletes as teenagers first. 'Success in sport is great,' said coach and counselor Maria Gomez, 'but no scholarship is worth losing your identity.'"],
+  quote:"This above all: to thine own self be true.", qauthor:"William Shakespeare, Hamlet"}
+];
+
+/* ---------- short quotes from the novel (for quote tasks) ---------- */
+var BOOKQ=[
+ {q:"Everybody's got secrets. Right?",who:"Nate",ch:3,ctx:"Nate says this to the other three after the police question them in the principal's office."},
+ {q:"I'm the omniscient narrator.",who:"Simon",ch:1,ctx:"Simon says this in detention while talking about teen movies, shortly before he drinks the water."},
+ {q:"If people didn't lie and cheat, I'd be out of business.",who:"Simon",ch:1,ctx:"Simon defends his gossip app About That to Bronwyn at her locker."},
+ {q:"Jake can be pretty black-and-white in his thinking sometimes.",who:"Addy",ch:4,ctx:"Addy thinks about how Jake judges other people while he is never the one who makes mistakes."},
+ {q:"He doesn't even know me.",who:"Cooper",ch:22,ctx:"Cooper thinks about his father, who loves the baseball star 'Cooperstown', just before he comes out to his family."},
+ {q:"I think I'd screw it up.",who:"Nate",ch:19,ctx:"Nate tells Bronwyn why he is afraid of a real relationship; he has only ever been casual."},
+ {q:"You find out who your real friends are when stuff like this happens.",who:"Addy",ch:23,ctx:"Addy thinks this after Cooper is humiliated in the cafeteria and Luis still sits with him."},
+ {q:"I don't want to be that afraid to be alone.",who:"Addy",ch:26,ctx:"Addy thinks about her mother, who has dated non-stop since she was fourteen."},
+ {q:"I don't need a guy to be happy, Mom.",who:"Addy",ch:26,ctx:"Addy argues with her mother, who wants her to date TJ."},
+ {q:"Nobody cares unless they want to use it against you.",who:"Nate",ch:28,ctx:"Nate describes his rules for surviving in juvenile detention after his arrest."},
+ {q:"There are some things you can't undo, no matter how good your intentions are.",who:"Addy",ch:30,ctx:"Addy explains why she will not date TJ after everything that happened."},
+ {q:"I won't ever stop being sorry for what I did.",who:"Bronwyn",ch:30,ctx:"Bronwyn apologises for cheating in chemistry in her only TV interview."},
+ {q:"You were the best thing that ever happened to me.",who:"Nate",ch:"Epilogue",ctx:"Nate explains to Bronwyn after her concert why he pushed her away."}
+];
+function randBQ(){var b=BOOKQ[Math.floor(Math.random()*BOOKQ.length)];return {quote:b.q,qauthor:b.who+", "+(typeof b.ch==='number'?'chapter '+b.ch:b.ch),qctx:b.ctx,fromBook:true}}
+function qmode(id){var s=$(id);return s?s.value:'mix'}
+function useBook(id){var m=qmode(id);return m==='book'||(m==='mix'&&Math.random()<0.5)}
+
+/* ---------- step guide for part 2 ---------- */
+var STEPS = [
+ {task:1,title:"Outline: Einleitungssatz",
+  what:"Ein Satz, der den Artikel vorstellt. Er enthält: Textsorte, Titel, Autor, Quelle, Datum und das Thema in wenigen Worten.",
+  checklist:["Textsorte (article / newspaper article)","Titel in Anführungszeichen","Autor, Zeitung, Datum","Thema in einem Halbsatz","Präsens (present tense)"],
+  phrases:["The newspaper article '…' by …, published in … on …, deals with …","The article is about …","The text informs the reader about …"],
+  tip:"Nur ein bis zwei Sätze. Noch keine Details aus dem Artikel."},
+ {task:1,title:"Outline: Hauptpunkte",
+  what:"Fasse die wichtigsten Punkte des Artikels in der richtigen Reihenfolge zusammen. Nur Fakten, keine Meinung, keine Zitate.",
+  checklist:["Präsens","eigene Worte, keine Zitate","nur das Wichtigste, keine Beispiele oder Zahlen ohne Bedeutung","neutral, keine eigene Meinung","Verbindungswörter zwischen den Punkten","etwa ein Drittel so lang wie der Artikel"],
+  phrases:["First, the author describes …","According to the article, …","Furthermore, …","The author also mentions that …","Finally, the article points out that …"],
+  tip:"Direkte Rede umformen: aus \"'Nobody asked', she said\" wird \"a student complains that nobody checked the rumor\"."},
+ {task:2,title:"Vergleich: Einleitung und Gemeinsamkeiten",
+  what:"Stelle kurz vor, was du vergleichst. Danach zeigst du die Gemeinsamkeiten zwischen Artikel und Buch, jeweils mit einem konkreten Beispiel aus dem Roman.",
+  checklist:["Einleitung nennt beide Texte und den Vergleichspunkt","pro Gemeinsamkeit: Aussage, Beleg aus dem Artikel, Beleg aus dem Buch","Figuren und Ereignisse konkret nennen (z. B. Simons App About That, Addy und Jake)","Verbindungswörter"],
+  phrases:["Both the article and the novel deal with …","Similarly, in the novel …","Just like the students in the article, Bronwyn …","This is also the case in 'One of Us Is Lying', where …"],
+  tip:"Nicht den Artikel und dann das Buch getrennt nacherzählen. Immer Punkt für Punkt vergleichen."},
+ {task:2,title:"Vergleich: Unterschiede und Fazit",
+  what:"Zeige die Unterschiede zwischen Artikel und Buch. Beende den Vergleich mit einem kurzen Fazit.",
+  checklist:["mindestens zwei Unterschiede mit Belegen","Kontrastwörter (whereas, in contrast, however)","Fazit: Was haben beide gemeinsam, was zeigt das Buch zusätzlich?"],
+  phrases:["In contrast to the article, the novel …","Whereas the article …, the novel …","However, …","All in all, both texts show that …"],
+  tip:"Typische Unterschiede: echter Bericht gegen Fiktion, Ausmaß der Folgen (im Buch ein Todesfall), Perspektive (Zeitung neutral, Roman aus Sicht der vier Figuren)."},
+ {task:3,title:"Zitat: Bedeutung erklären",
+  what:"Erkläre in eigenen Worten, was das Zitat bedeutet. Wer hat es gesagt, und was ist die Kernaussage?",
+  checklist:["Zitat einleiten (The quotation by … says …)","Bedeutung in eigenen Worten","nicht nur übersetzen, sondern erklären","ein bis drei Sätze"],
+  phrases:["The quotation '…' by … means that …","In other words, …","The speaker suggests that …"],
+  tip:"Frag dich: Was will der Satz uns über Menschen sagen?"},
+ {task:3,title:"Zitat: Bezug zu einer Figur",
+  what:"Wähle eine passende Figur und zeige mit konkreten Beispielen aus dem Buch, wie das Zitat zu ihr passt oder auch nicht.",
+  checklist:["eine Figur klar nennen und begründen","mindestens zwei konkrete Ereignisse aus dem Buch","nach jedem Beleg erklären, was er mit dem Zitat zu tun hat","Entwicklung der Figur zeigen (am Anfang, am Ende)"],
+  phrases:["The quotation fits … very well because …","At the beginning of the novel, …","This shows that …","Later on, …","This is a good example of …"],
+  tip:"Gute Paare: Geheimnisse passen zu Simon oder allen vier, \"to thine own self be true\" zu Cooper oder Addy, Druck zu Cooper und Bronwyn."},
+ {task:3,title:"Zitat: Bewertung und Schluss",
+  what:"Schließe mit deiner Bewertung ab: Trifft das Zitat auf die Figur zu? Was lernt man daraus?",
+  checklist:["klare eigene Meinung","kurze Begründung","Rückbezug auf das Zitat","zwei bis vier Sätze"],
+  phrases:["In my opinion, …","All things considered, …","To sum up, the quotation shows that …","This teaches the reader that …"],
+  tip:"Hier darfst du deine Meinung sagen, in der Outline nicht."}
+];
+
+/* ---------- helpers ---------- */
+function $(i){return document.getElementById(i)}
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function words(t){return (t.trim().match(/\S+/g)||[]).length}
+function store(k,v){try{localStorage.setItem('oti_'+k,JSON.stringify(v))}catch(e){}}
+function load(k){try{return JSON.parse(localStorage.getItem('oti_'+k)||'null')}catch(e){return null}}
+
+/* ---------- AI: Claude if opened inside Claude, otherwise GitHub Models with the user's own token ---------- */
+var SAMPLE=null, aiReady=false;
+function ghTok(){try{var v=localStorage.getItem('ka-ghtok');return v?JSON.parse(v):''}catch(e){return ''}}
+function setTok(v){try{if(v)localStorage.setItem('ka-ghtok',JSON.stringify(v));else localStorage.removeItem('ka-ghtok')}catch(e){}}
+function refreshAI(){
+  aiReady=!!SAMPLE||!!ghTok();
+  $('aiNote').textContent=SAMPLE?"Beim ersten Klick fragt die Seite einmal, ob sie Claude benutzen darf."
+    :ghTok()?"KI läuft über GitHub Models mit deinem Token."
+    :"Für Aufgaben und Korrektur oben bei „KI einrichten“ einen GitHub-Token eintragen. Ohne Token gehen die eingebauten Artikel und die Anleitung.";
+  $('kisum').textContent=ghTok()?"KI verbunden über GitHub Models (Token ändern)":"KI einrichten (für Aufgaben und Korrektur)";
+  setAI();
+}
+function setAI(){['gen1','mat2ai','gen3','check2'].forEach(function(id){var b=$(id);if(b)b.disabled=!aiReady});}
+setAI();
+(async function(){
+  if(window.claude&&claude.use){try{SAMPLE=await claude.use("sample")}catch(e){SAMPLE=null}}
+  if(!SAMPLE){$('kibar').hidden=false;if(!ghTok())$('kidet').open=true}
+  refreshAI();
+})();
+$('toksave').onclick=function(){var v=$('tok').value.trim();if(!v)return;setTok(v);$('tok').value='';$('kidet').open=false;refreshAI()};
+$('tokdel').onclick=function(){setTok('');refreshAI()};
+
+async function ghAsk(prompt,tok){
+  var body={messages:[{role:'user',content:prompt}],max_tokens:3500,temperature:.4,response_format:{type:'json_object'}};
+  var ends=[['https://models.github.ai/inference/chat/completions','openai/gpt-4.1-mini'],['https://models.inference.ai.azure.com/chat/completions','gpt-4o-mini']];
+  var res=null;
+  for(var i=0;i<ends.length;i++){try{res=await fetch(ends[i][0],{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},body,{model:ends[i][1]}))});break}catch(e){res=null}}
+  if(!res)throw new Error('Dein Browser blockt die GitHub-KI. Probier einen anderen Browser oder WLAN.');
+  if(res.status===401||res.status===403)throw new Error('Token falsch, abgelaufen oder ohne „Models: Read“. Mach oben einen neuen.');
+  if(res.status===429)throw new Error('Zu viele Anfragen gerade. Warte kurz und probier es nochmal.');
+  if(!res.ok){var m='';try{m=((await res.json()).error||{}).message||''}catch(e){}throw new Error('GitHub-KI Fehler '+res.status+(m?': '+m:''))}
+  var j=await res.json();return ((j.choices||[])[0]||{}).message?j.choices[0].message.content||'':'';
+}
+function parseJSON(t){var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<0)throw new Error('Die KI-Antwort war unvollständig. Versuch es nochmal.');return JSON.parse(t.slice(a,b+1))}
+async function ask(prompt){
+  if(SAMPLE){
+    try{var r=await SAMPLE(prompt,{modelTier:"default"});return parseJSON(r.text)}
+    catch(e){
+      if(e&&e.code==='rate_limited')throw new Error('Zu viele Anfragen auf einmal. Warte kurz und versuch es dann nochmal.');
+      if(e&&e.code==='not_granted')throw new Error('Die KI wurde nicht erlaubt. Lade die Seite neu und erlaube sie.');
+      throw (e instanceof Error)?e:new Error((e&&e.message)||'Unbekannter Fehler.');
+    }
+  }
+  var tok=ghTok();
+  if(!tok)throw new Error('Keine KI verbunden. Oben bei „KI einrichten“ deinen GitHub-Token eintragen.');
+  return parseJSON(await ghAsk(prompt,tok));
+}
+function busy(box,msg){box.innerHTML='';box.hidden=false;box.appendChild(el('p','busy',msg||'lädt'))}
+function errorBox(box,e){box.innerHTML='';box.hidden=false;var c=el('div','card fb g3');c.appendChild(el('p',null,e.message||String(e)));box.appendChild(c)}
+
+var NOQUOTE="Never invent quotations from the novel and never reproduce text from the novel. Quotes you give must be real, well-known short quotes (proverbs, classic literature, famous people) with correct attribution, or proverbs.";
+
+function renderMaterial(box,m,title){
+  box.innerHTML='';
+  var c=el('div','card article');
+  var k=el('div','label');k.textContent=(title||'Material')+' · Übungstext, frei erfunden';c.appendChild(k);
+  c.appendChild(el('h3',null,m.headline));
+  c.appendChild(el('p','src',[m.author,m.source,m.date].filter(Boolean).join(' · ')));
+  var b=el('div','body');(m.body||[]).forEach(function(p){b.appendChild(el('p',null,p))});b.dataset.hlkey='hl:'+(m.headline||'')+':'+(m.body||[]).join('').length;c.appendChild(b);
+  var hh=el('div','hlhint');hh.appendChild(el('span',null,'Markieren: Stelle auswählen, dann Farbe tippen. Markierung antippen zum Entfernen.'));var hc=el('button','hlclear','Alle Markierungen löschen');hc.onclick=function(){clearHL(b)};hh.appendChild(hc);c.appendChild(hh);
+  setTimeout(function(){restoreHL(b)},0);
+  box.appendChild(c);
+  if(m.quote){var q=el('div','card');q.appendChild(el('span','label',m.fromBook?'Zitat aus dem Roman':'Zitat'));q.appendChild(el('p','quote','"'+m.quote+'"'));q.appendChild(el('p','sub','– '+m.qauthor));box.appendChild(q)}
+}
+function renderFeedback(box,f,heading){
+  var g=+f.grade||0, cls=g&&g<=2?'g1':(g<=4?'g2':'g3');
+  var c=el('div','fb '+cls);c.style.display='flex';c.style.flexDirection='column';c.style.gap='8px';
+  var top=el('div','row');if(g)top.appendChild(el('span','grade',String(g)));if(heading)top.appendChild(el('h3',null,heading));c.appendChild(top);
+  if(f.summary)c.appendChild(el('p',null,f.summary));
+  function list(t,arr){if(!arr||!arr.length)return;c.appendChild(el('span','label',t));var u=el('ul');arr.forEach(function(x){u.appendChild(el('li',null,x))});c.appendChild(u)}
+  list('Gut',f.good);list('Fehlt / falsch',f.improve);list('Sprache',f.language);
+  if(f.better){c.appendChild(el('span','label','Verbesserte Fassung'));c.appendChild(el('div','better',f.better))}
+  box.appendChild(c);
+}
+var FBFORMAT='Reply ONLY with JSON: {"grade":1-6 (German school grade, 1 best),"summary":"one German sentence","good":["German bullet",...],"improve":["German bullet, concrete",...],"language":["wrong English -> correct English (short German explanation)",...max 5],"better":"an improved English version of the student\'s text, same length, keeping the student\'s ideas"}. Be honest and strict like a German English teacher, but encouraging. Check facts about the novel: point out wrong facts clearly.';
+
+/* ---------- tabs ---------- */
+['t1','t2','t3'].forEach(function(t,i){$(t).onclick=function(){['t1','t2','t3'].forEach(function(x,j){$(x).setAttribute('aria-selected',j===i?'true':'false');$('p'+(j+1)).hidden=j!==i})}});
+
+/* ---------- PART 1 ---------- */
+var KINDS={
+ intro:"Write a short fictional newspaper article (3 short paragraphs, about 150 words) on a topic related to the novel's themes. The student must write only the introductory sentence of an outline.",
+ outline:"Write a short fictional newspaper article (3-4 paragraphs, about 200 words) on a topic related to the novel's themes. The student must write the main points of an outline (no intro needed).",
+ compare:"Write a short fictional newspaper article (about 150 words) related to the novel's themes and ask the student to name and explain ONE similarity and ONE difference to the novel.",
+ quote:"Give one real, well-known short quote (proverb or famous person) that fits the novel and ask the student to explain it and relate it to one character of the novel in about 80-120 words. No article.",
+ facts:"Ask the student one question that requires giving two concrete pieces of evidence from the novel (events or behaviour) for a statement about a character, e.g. 'Find two examples that show Addy becomes more independent.' No article."
+};
+var task1=null;
+$('gen1').onclick=async function(){
+  var k=$('kind').value, box=$('task1');
+  if(k==='quote'&&useBook('qm1')){var bq=randBQ();task1={kind:k,quote:bq.quote,qauthor:bq.qauthor,qctx:bq.qctx,fromBook:true,task:"Explain the quotation and relate it to the character who says it. Refer to his or her situation and development in the novel.",hint:"Erkläre zuerst, in welcher Situation der Satz fällt. Dann zeig, was er über die Figur verrät, und ob sie sich später verändert."};renderTask1();return}
+  busy(box,'Aufgabe wird erstellt');
+  try{
+    task1=await ask(BOOK+"\n\n"+RULES+"\n\n"+NOQUOTE+"\n\nCreate a short practice task for a German student (about 14-16 years old, intermediate English). "+KINDS[k]+'\nReply ONLY with JSON: {"task":"the task in English like in an exam","hint":"one short German hint","article":null or {"headline":"","source":"","author":"","date":"","body":["paragraph",...]},"quote":null or "quote text","qauthor":null or "who said it"}');
+    task1.kind=k; renderTask1();
+  }catch(e){errorBox(box,e)}
+};
+function renderTask1(){
+  var box=$('task1');box.innerHTML='';box.hidden=false;
+  if(task1.article){var m=task1.article;if(task1.quote){m.quote=task1.quote;m.qauthor=task1.qauthor}var mb=el('div');renderMaterial(mb,m,'Artikel');box.appendChild(mb)}
+  else if(task1.quote){var q=el('div','card');q.appendChild(el('span','label',task1.fromBook?'Zitat aus dem Roman':'Zitat'));q.appendChild(el('p','quote','"'+task1.quote+'"'));q.appendChild(el('p','sub','– '+(task1.qauthor||'')));box.appendChild(q)}
+  var c=el('div','card');c.appendChild(el('span','label','Aufgabe'));c.appendChild(el('p',null,task1.task));
+  if(task1.hint)c.appendChild(el('p','sub','Tipp: '+task1.hint));
+  var ta=el('textarea');ta.id='ans1';ta.placeholder='Write here …';c.appendChild(ta);
+  var cnt=el('span','count','0 Wörter');c.appendChild(cnt);ta.oninput=function(){cnt.textContent=words(ta.value)+' Wörter'};
+  var row=el('div','row'),b=el('button','primary','Prüfen');row.appendChild(b);c.appendChild(row);box.appendChild(c);
+  var fb=el('div');box.appendChild(fb);
+  b.onclick=async function(){
+    if(words(ta.value)<5){fb.innerHTML='';fb.appendChild(el('p','notice','Schreib erst etwas, mindestens einen ganzen Satz.'));return}
+    b.disabled=true;busy(fb,'wird korrigiert');
+    try{var f=await ask(BOOK+"\n\n"+RULES+"\n\nTask given to the student: "+JSON.stringify(task1)+"\n\nStudent's answer:\n"+ta.value+"\n\nEvaluate this short answer. "+FBFORMAT);fb.innerHTML='';renderFeedback(fb,f)}
+    catch(e){errorBox(fb,e)}
+    b.disabled=false;
+  };
+}
+
+/* ---------- PART 2 ---------- */
+var mat2=load('mat2')||BUILT[0], step=load('step')||0, ans2=load('ans2')||STEPS.map(function(){return ''}), done2=load('done2')||STEPS.map(function(){return false});
+function setMat2(m){mat2=m;store('mat2',m);ans2=STEPS.map(function(){return ''});done2=STEPS.map(function(){return false});step=0;save2();draw2()}
+function save2(){store('step',step);store('ans2',ans2);store('done2',done2)}
+$('mat2a').onclick=function(){setMat2(BUILT[0])};
+$('mat2b').onclick=function(){setMat2(BUILT[1])};
+$('mat2q').onclick=function(){keep2();var bq=randBQ(),m=Object.assign({},mat2,bq);mat2=m;store('mat2',m);[4,5,6].forEach(function(i){done2[i]=false});save2();draw2()};
+$('mat2ai').onclick=async function(){
+  var box=$('material2');busy(box,'Artikel wird geschrieben');
+  try{var m=await ask(BOOK+"\n\n"+NOQUOTE+"\n\nWrite a fictional newspaper article (4 paragraphs, 250-300 words, B1/B2 English) about a real-world topic connected to the novel's themes (choose one: gossip apps, cyberbullying, school pressure, coming out in sports, false accusations and media, controlling relationships, privacy). It must be clearly comparable to the novel. Also choose one real, well-known short quote that can be related to a character of the novel."+'\nReply ONLY with JSON: {"headline":"","source":"","author":"","date":"","body":["paragraph",...],"quote":"","qauthor":""}');setMat2(m)}
+  catch(e){errorBox(box,e)}
+};
+function draw2(){
+  renderMaterial($('material2'),mat2,'Material');
+  var d=$('dots');d.innerHTML='';
+  STEPS.forEach(function(s,i){var b=el('button','dot'+(i===step?' on':'')+(done2[i]?' done':''),String(i+1));b.title=s.title;b.setAttribute('aria-label','Schritt '+(i+1)+': '+s.title);b.onclick=function(){keep2();step=i;save2();draw2()};d.appendChild(b)});
+  var s=STEPS[step],g=$('guide');g.innerHTML='';
+  g.appendChild(el('span','label','Teil '+(step+1)+'/'+STEPS.length+' · Aufgabe '+s.task));
+  g.appendChild(el('h3',null,s.title));
+  g.appendChild(el('p',null,s.what));
+  g.appendChild(el('span','label','Das muss drin sein'));
+  var u=el('ul');s.checklist.forEach(function(x){u.appendChild(el('li',null,x))});g.appendChild(u);
+  g.appendChild(el('span','label','Satzanfänge, antippen zum Einfügen'));
+  var ph=el('div','phrases');s.phrases.forEach(function(p){var b=el('button','phrase',p);b.onclick=function(){var t=$('ans2');t.value=(t.value&&!/\s$/.test(t.value)?t.value+' ':t.value)+p.replace(/…$/,'').replace(/ …/g,' ');t.focus();cnt2()};ph.appendChild(b)});g.appendChild(ph);
+  g.appendChild(el('p','sub','Tipp: '+s.tip));
+  $('ans2').value=ans2[step]||'';cnt2();
+  $('prev2').disabled=step===0;$('next2').textContent=step===STEPS.length-1?'Aufsatz anzeigen':'Weiter';
+  $('fb2').innerHTML='';
+  $('full2').hidden=true;
+}
+function cnt2(){$('cnt2').textContent=words($('ans2').value)+' Wörter'}
+function keep2(){ans2[step]=$('ans2').value;save2()}
+$('ans2').oninput=function(){cnt2();keep2()};
+$('prev2').onclick=function(){keep2();if(step>0){step--;save2();draw2()}};
+$('next2').onclick=function(){keep2();if(step<STEPS.length-1){step++;save2();draw2()}else{showFull()}};
+function showFull(){
+  var parts=[["1. Outline",[0,1]],["2. Comparison",[2,3]],["3. Quotation",[4,5,6]]];
+  $('fullText').textContent=parts.map(function(p){return p[0]+"\n"+p[1].map(function(i){return ans2[i]}).filter(Boolean).join(' ')}).join("\n\n");
+  $('full2').hidden=false;$('full2').scrollIntoView({behavior:'smooth'});
+}
+$('check2').onclick=async function(){
+  keep2();var t=$('ans2').value,fb=$('fb2'),s=STEPS[step],btn=this;
+  if(words(t)<5){fb.innerHTML='';fb.appendChild(el('p','notice','Schreib erst etwas, mindestens einen ganzen Satz.'));return}
+  btn.disabled=true;busy(fb,'wird korrigiert');
+  var prev=ans2.slice(0,step).filter(Boolean).join('\n');
+  try{
+    var f=await ask(BOOK+"\n\n"+RULES+"\n\nMaterial (newspaper article and quote):\n"+JSON.stringify(mat2)+"\n\nThe student writes the essay step by step. Current step: "+s.title+". What this step must contain: "+s.what+" Checklist: "+s.checklist.join('; ')+".\nEarlier steps the student wrote (for context only):\n"+(prev||'(none)')+"\n\nText for THIS step:\n"+t+"\n\nEvaluate only this step against its checklist. "+FBFORMAT);
+    fb.innerHTML='';renderFeedback(fb,f,s.title);
+    if(+f.grade&&+f.grade<=3){done2[step]=true;save2();var d=$('dots').children[step];if(d)d.classList.add('done')}
+  }catch(e){errorBox(fb,e)}
+  btn.disabled=!aiReady;
+};
+draw2();
+
+/* ---------- highlighting ---------- */
+var hlSel=null, hlTimer=null;
+function hlBody(n){while(n&&n!==document){if(n.nodeType===1&&n.classList.contains('body')&&n.closest('.article'))return n;n=n.parentNode}return null}
+function showBar(){clearTimeout(hlTimer);$('hlbar').hidden=false}
+function hideBar(later){clearTimeout(hlTimer);if(later){hlTimer=setTimeout(function(){$('hlbar').hidden=true;hlSel=null},1200)}else{$('hlbar').hidden=true;hlSel=null}}
+document.addEventListener('selectionchange',function(){
+  var s=window.getSelection();
+  if(!s||!s.rangeCount||s.isCollapsed){if(hlSel)hideBar(true);return}
+  var r=s.getRangeAt(0),b=hlBody(r.commonAncestorContainer)||hlBody(r.startContainer);
+  if(!b||!b.contains(r.endContainer)){hideBar(false);return}
+  hlSel={range:r.cloneRange(),body:b};showBar();
+});
+function textNodesIn(range,root){
+  var out=[],w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){var n=w.currentNode;if(range.intersectsNode(n)&&n.nodeValue.length)out.push(n)}
+  return out;
+}
+function wrapRange(range,color,root){
+  textNodesIn(range,root).forEach(function(n){
+    var s=(n===range.startContainer)?range.startOffset:0, e=(n===range.endContainer)?range.endOffset:n.nodeValue.length;
+    if(s>=e||!n.nodeValue.slice(s,e).trim())return;
+    var t=n;if(e<t.nodeValue.length)t.splitText(e);if(s>0)t=t.splitText(s);
+    var old=t.parentNode.closest&&t.parentNode.closest('mark.hl');
+    if(old&&old.textContent===t.nodeValue){old.className='hl '+color;return}
+    var m=document.createElement('mark');m.className='hl '+color;t.parentNode.insertBefore(m,t);m.appendChild(t);
+  });
+}
+function unwrap(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize()}
+function saveHL(b){
+  var recs=[];
+  Array.prototype.forEach.call(b.children,function(p,i){
+    var off=0,w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);
+    while(w.nextNode()){var n=w.currentNode,len=n.nodeValue.length,m=n.parentNode.closest('mark.hl');
+      if(m&&p.contains(m)){var c=(m.className.match(/\b([ygpb])\b/)||[])[1]||'y';recs.push([i,off,off+len,c])}
+      off+=len}
+  });
+  store(b.dataset.hlkey,recs);
+}
+function rangeAt(p,s,e){
+  var r=document.createRange(),off=0,w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),startSet=false;
+  while(w.nextNode()){var n=w.currentNode,len=n.nodeValue.length;
+    if(!startSet&&s<=off+len){r.setStart(n,s-off);startSet=true}
+    if(startSet&&e<=off+len){r.setEnd(n,e-off);return r}
+    off+=len}
+  return null;
+}
+function restoreHL(b){
+  var recs=load(b.dataset.hlkey);if(!recs||!recs.length)return;
+  recs.forEach(function(x){var p=b.children[x[0]];if(!p)return;var r=rangeAt(p,x[1],x[2]);if(r)wrapRange(r,x[3],p)});
+}
+function clearHL(b){Array.prototype.slice.call(b.querySelectorAll('mark.hl')).forEach(unwrap);saveHL(b)}
+Array.prototype.forEach.call(document.querySelectorAll('#hlbar .sw'),function(btn){
+  function go(ev){ev.preventDefault();if(!hlSel)return;var b=hlSel.body;wrapRange(hlSel.range,btn.dataset.c,b);saveHL(b);try{window.getSelection().removeAllRanges()}catch(e){}hideBar(false)}
+  btn.addEventListener('pointerdown',go);
+  btn.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' ')go(ev)});
+});
+document.addEventListener('click',function(ev){
+  var m=ev.target.closest&&ev.target.closest('mark.hl');if(!m)return;
+  var s=window.getSelection();if(s&&!s.isCollapsed)return;
+  var b=hlBody(m);if(!b)return;unwrap(m);saveHL(b);
+});
+
+/* ---------- PART 3 ---------- */
+var exam=null, tid=null, endAt=0;
+$('gen3').onclick=async function(){
+  var b=this;b.disabled=true;$('exam3').hidden=false;var box=$('material3');busy(box,'Arbeit wird erstellt');$('tasks3').innerHTML='';$('fb3').innerHTML='';
+  try{
+    var m=await ask(BOOK+"\n\n"+RULES+"\n\n"+NOQUOTE+"\n\nCreate a complete exam for German students (about 15 years old, B1/B2) like a real class test. Write a fictional newspaper article (5 paragraphs, 300-380 words) about a real-world topic connected to the novel (vary the topic: gossip apps, cyberbullying, school or parental pressure, coming out, false accusations and media, controlling relationships, privacy, stereotypes). Choose one real, well-known short quote that fits a character of the novel. Write three tasks in exam English: 1 outline the article, 2 compare the article with the novel, 3 explain the quote and relate it to one character."+'\nReply ONLY with JSON: {"headline":"","source":"","author":"","date":"","body":["paragraph",...],"quote":"","qauthor":"","tasks":["1. ...","2. ...","3. ..."]}');
+    if(!Array.isArray(m.tasks)||m.tasks.length<3)m.tasks=["1. Outline the main aspects of the article.","2. Compare the situation described in the article with the events in 'One of Us Is Lying'.","3. Explain the quotation and relate it to one character of the novel."];
+    if(useBook('qm3')){var bq=randBQ();m.quote=bq.quote;m.qauthor=bq.qauthor;m.qctx=bq.qctx;m.fromBook=true;m.tasks[2]="3. Explain the quotation from the novel and relate it to the character who says it. Consider the situation and the character's development.";}
+    exam=m;renderMaterial(box,m,'Material');
+    var ts=$('tasks3');ts.innerHTML='';
+    m.tasks.forEach(function(t,i){var c=el('div','card');c.appendChild(el('span','label','Aufgabe '+(i+1)));c.appendChild(el('p',null,t));var ta=el('textarea');ta.id='ex'+i;ta.style.minHeight='200px';ta.placeholder='Write here …';var cn=el('span','count','0 Wörter');ta.oninput=function(){cn.textContent=words(ta.value)+' Wörter'};c.appendChild(ta);c.appendChild(cn);ts.appendChild(c)});
+    $('submit3').disabled=false;startTimer(+$('mins').value);
+  }catch(e){errorBox(box,e)}
+  b.disabled=!aiReady;
+};
+function startTimer(min){
+  clearInterval(tid);var t=$('timer');
+  if(!min){t.textContent='';return}
+  endAt=Date.now()+min*60000;
+  function tick(){var s=Math.max(0,Math.round((endAt-Date.now())/1000));t.textContent='Restzeit '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(tid);t.textContent='Zeit ist um. Gib jetzt ab.'}}
+  tick();tid=setInterval(tick,1000);
+}
+$('submit3').onclick=async function(){
+  if(!exam)return;
+  var answers=exam.tasks.map(function(_,i){return $('ex'+i).value});
+  if(answers.every(function(a){return words(a)<5})){$('fb3').innerHTML='';$('fb3').appendChild(el('p','notice','Du hast noch nichts geschrieben.'));return}
+  clearInterval(tid);var btn=this;btn.disabled=true;var fb=$('fb3');busy(fb,'Arbeit wird korrigiert, das dauert etwa eine Minute');
+  try{
+    var r=await ask(BOOK+"\n\n"+RULES+"\n\nExam material:\n"+JSON.stringify(exam)+"\n\nStudent answers:\n"+answers.map(function(a,i){return 'TASK '+(i+1)+':\n'+(a||'(no answer)')}).join('\n\n')+'\n\nGrade this exam like a strict but fair German English teacher (content about 60%, language about 40%). Reply ONLY with JSON: {"overall":1-6,"overall_text":"2-3 German sentences","tasks":[{"grade":1-6,"summary":"","good":[],"improve":[],"language":[],"better":"short improved model paragraph in English"}, x3]}. Feedback lists in German, concrete, max 4 items each.');
+    fb.innerHTML='';
+    var o=el('div','fb '+(r.overall<=2?'g1':'g2'));o.style.display='flex';o.style.flexDirection='column';o.style.gap='8px';var oh=el('div','row');oh.appendChild(el('span','grade',String(r.overall)));oh.appendChild(el('h3',null,'Gesamtnote'));o.appendChild(oh);o.appendChild(el('p',null,r.overall_text));fb.appendChild(o);
+    (r.tasks||[]).forEach(function(t,i){renderFeedback(fb,t,'Aufgabe '+(i+1))});
+  }catch(e){errorBox(fb,e)}
+  btn.disabled=false;
+};
+</script>
+</body>
+</html>
