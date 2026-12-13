@@ -482,7 +482,11 @@ async function ghAsk(prompt,opts,tok){
   for(const im of (opts.images||[]))content.push({type:'image_url',image_url:{url:await b64(im),detail:'high'}});
   const body={model:opts.modelTier==='complex'?'openai/gpt-4.1':'openai/gpt-4.1-mini',messages:[{role:'user',content:opts.images&&opts.images.length?content:prompt}],max_tokens:3500,temperature:.4};
   if(opts.json)body.response_format={type:'json_object'};
-  let res;try{res=await fetch('https://models.github.ai/inference/chat/completions',{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json','Accept':'application/vnd.github+json'},body:JSON.stringify(body)})}catch(e){throw{code:'net'}}
+  const big=opts.modelTier==='complex';
+  const ends=[['https://models.github.ai/inference/chat/completions',big?'openai/gpt-4.1':'openai/gpt-4.1-mini'],['https://models.inference.ai.azure.com/chat/completions',big?'gpt-4o':'gpt-4o-mini']];
+  let res=null;
+  for(const [url,model] of ends){try{res=await fetch(url,{method:'POST',headers:{'Authorization':'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({...body,model})});break}catch(e){res=null}}
+  if(!res)throw{code:'net'};
   if(res.status===401||res.status===403)throw{code:'badtoken'};
   if(res.status===429)throw{code:'rate_limited'};
   if(!res.ok){let m='';try{m=(await res.json()).error?.message||''}catch(e){}throw{message:'GitHub-KI Fehler '+res.status+(m?': '+m:'')}}
@@ -492,7 +496,7 @@ async function ghAsk(prompt,opts,tok){
 async function ask(prompt,opts){const s=await sP;if(s)return s(prompt,opts);const tok=LS.get('ka-ghtok','');if(!tok)throw{code:'none'};return ghAsk(prompt,opts||{},tok)}
 let lastPrompt='';
 function offerCopy(el,prompt){lastPrompt=prompt;const b=mk('button','btn ghost copyp','Prompt kopieren');b.onclick=async()=>{try{await navigator.clipboard.writeText(prompt);b.textContent='Kopiert, jetzt bei Claude einfügen'}catch(e){b.textContent='Kopieren ging nicht'}};el.append(' ',b)}
-const errMsg=e=>e&&e.code==='none'?'Keine KI verbunden. Oben bei „KI einrichten“ deinen GitHub-Token eintragen, oder den Prompt kopieren und bei Claude einfügen.':e&&e.code==='badtoken'?'Token falsch, abgelaufen oder ohne „Models: Read“. Mach oben einen neuen.':e&&e.code==='net'?'GitHub-KI nicht erreichbar. Kopier den Prompt und füg ihn bei Claude ein.':e&&e.code==='not_granted'?'Du hast der Seite den KI-Zugriff nicht erlaubt. Lad neu und erlaube ihn.':e&&e.code==='rate_limited'?'Zu viele Anfragen gerade. Warte kurz und probier nochmal.':'Hat nicht geklappt: '+((e&&e.message)||'unbekannter Fehler');
+const errMsg=e=>e&&e.code==='none'?'Keine KI verbunden. Oben bei „KI einrichten“ deinen GitHub-Token eintragen, oder den Prompt kopieren und bei Claude einfügen.':e&&e.code==='badtoken'?'Token falsch, abgelaufen oder ohne „Models: Read“. Mach oben einen neuen.':e&&e.code==='net'?'Dein Browser blockt die GitHub-KI. Nimm den Knopf hier, füg den Prompt bei Claude ein, oder öffne die Lernseite direkt in Claude.':e&&e.code==='not_granted'?'Du hast der Seite den KI-Zugriff nicht erlaubt. Lad neu und erlaube ihn.':e&&e.code==='rate_limited'?'Zu viele Anfragen gerade. Warte kurz und probier nochmal.':'Hat nicht geklappt: '+((e&&e.message)||'unbekannter Fehler');
 const parseJSON=t=>{const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<a)throw{message:'Antwort war kein JSON'};return JSON.parse(t.slice(a,b+1))};
 const SMLIST=SMn.join(', ');
 
@@ -622,7 +626,7 @@ $('#bgo').addEventListener('click',async e=>{
     if(!Array.isArray(j.strophen)||!j.strophen.length)throw{message:'Gedicht unvollständig'};
     const s=j.strophen.map(x=>(Array.isArray(x)?x:[]).map(String).filter(Boolean)).filter(x=>x.length);
     addPoem({id:'g'+Date.now(),t:String(j.titel||'Ohne Titel'),a:'KI-generiert',j:`${stil}${j.jahr?' (fiktiv '+String(j.jahr).replace(/[^0-9]/g,'').slice(0,4)+')':''}`,ki:1,ep,s,src:'Von einer KI für dich erzeugt.'});
-    st.textContent='';$('#pgen').hidden=true}catch(err){st.textContent=errMsg(err)}
+    st.textContent='';$('#pgen').hidden=true}catch(err){st.textContent=errMsg(err);if(err&&err.code!=='rate_limited')offerCopy(st,prompt.replace(/Antworte NUR mit JSON[\s\S]*$/,'Gib nur das Gedicht aus, mit Titel.'))}
   b.disabled=false});
 
 /* Fotos */
