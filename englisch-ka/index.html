@@ -4,106 +4,129 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Englisch-KA: One of Us Is Lying</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@700&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  /* layout: worksheet. Mono labels, newspaper clipping for the article, teacher's red pen only for corrections */
-  --paper:#fffdf7; --ink:#1b1a2e; --soft:#5d5b70; --rule:#e4dfd2; --blue:#3355ff; --pen:#e5322a; --ok:#14935a; --clip:#fff4c7; --sun:#ffd23f; --mint:#d8f6e6; --sky:#e3e9ff; --coral:#ff7a59;
-  --head:'Archivo Narrow','Arial Narrow',sans-serif; --text:'Archivo',system-ui,sans-serif; --news:'Newsreader',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#15142a;--ink:#f1effa;--soft:#aaa7c2;--rule:#34324f;--blue:#8ea4ff;--pen:#ff6a5f;--ok:#5fd19a;--clip:#2b2740;--sun:#ffd23f;--mint:#173a2c;--sky:#232a55;--coral:#ff9a7f;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#15142a;--ink:#f1effa;--soft:#aaa7c2;--rule:#34324f;--blue:#8ea4ff;--pen:#ff6a5f;--ok:#5fd19a;--clip:#2b2740;--sun:#ffd23f;--mint:#173a2c;--sky:#232a55;--coral:#ff9a7f;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16.5px;line-height:1.55}
-main{max-width:780px;margin:0 auto;padding:20px 16px 72px;display:flex;flex-direction:column;gap:22px}
-h1,h2,h3{font-family:var(--head);font-weight:700;text-wrap:balance;line-height:1.05;margin:0;letter-spacing:-.01em}
-h1{font-size:40px;text-transform:uppercase;color:var(--blue)}
-h1 span{background:linear-gradient(transparent 62%,var(--sun) 62%);color:var(--ink);padding:0 2px}
-h2{font-size:26px}
-h3{font-size:20px}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111217);--ink:light-dark(#16151a,#f3f1ec);--mut:light-dark(#57545e,#ada9b6);--line:light-dark(#e3e0ea,#34323d);--blue:#2b5bff;--pink:#ff3d8b;--orange:#ff7417;--green:#0fae68;--yellow:#ffd23f;--violet:#7a4dff;--ac:var(--blue);--soft:color-mix(in srgb,var(--ac) 9%,var(--bg));--blk:#16151a;--ok:light-dark(#0b7d4a,#4fe09b);--okbg:light-dark(#dcf7e9,#12321f);--nobg:light-dark(#ffe1ea,#3d1424);--warnbg:light-dark(#fff3d6,#3a2d0f)}
+/* layout: same system as the Deutsch-KA page. Yellow header band, sticky pill tabs, one accent colour per part (blue, orange, violet) */
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
 p{margin:0}
-a{color:var(--blue)}
-.sub{color:var(--soft)}
-.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);display:flex;justify-content:space-between;gap:12px;border-bottom:4px solid var(--sun);padding-bottom:6px;margin-bottom:10px}
-button{font:inherit;color:inherit;cursor:pointer}
-button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.tabs{display:flex;gap:0;border-bottom:1px solid var(--rule);overflow-x:auto}
-.tab{padding:10px 14px 9px;background:none;border:none;border-bottom:3px solid transparent;font-family:var(--head);font-size:18px;font-weight:700;color:var(--soft);white-space:nowrap}
-.tab[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue);background:var(--sky)}
-.tab:hover{color:var(--ink)}
-.card{border-top:1px solid var(--rule);padding:14px 0 0;display:flex;flex-direction:column;gap:10px}
-.article{background:var(--clip);border:none;padding:18px 18px 14px;box-shadow:4px 4px 0 var(--sun);transform:rotate(-.4deg)}
-.article h3{font-family:var(--news);font-weight:700;font-size:28px;line-height:1.1;letter-spacing:0}
-.article .src{font-family:var(--mono);font-size:12px;color:var(--soft);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:4px 0}
-.article .body{font-family:var(--news);font-size:17px;line-height:1.5}
-.article .body p{margin:0 0 9px;text-indent:1.2em}
-.article .body p:first-child{text-indent:0}
-@media (min-width:680px){.article .body{columns:2;column-gap:26px;column-rule:1px solid var(--rule)}}
-.quote{font-family:var(--news);font-size:21px;line-height:1.35;padding:2px 0 2px 14px;border-left:4px solid var(--coral)}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.primary{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:999px;padding:9px 18px;font-weight:600;box-shadow:0 3px 0 #1b2f99}
-.primary:hover{background:#2443e6}
-.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #1b2f99}
-.secondary{background:var(--paper);border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:9px 16px;font-weight:600}
-.secondary:hover{color:var(--blue);border-color:var(--blue)}
-.primary:disabled,.secondary:disabled{opacity:.35;cursor:default}
-textarea{width:100%;min-height:170px;font-family:var(--text);font-size:16.5px;line-height:28px;padding:6px 12px 12px;color:var(--ink);border:1px solid var(--rule);resize:vertical;
-  background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 27px,var(--rule) 27px 28px);background-attachment:local;background-position:0 6px}
-select,input[type=password]{font:inherit;background:var(--sky);color:var(--ink);border:1px solid var(--blue);border-radius:8px;padding:8px 10px}
-.count{font-family:var(--mono);font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
-.steps{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dot{border:none;border-radius:8px;background:var(--sky);padding:8px 0;font-family:var(--mono);font-size:14px;font-weight:600;color:var(--soft)}
-.dot.done{color:var(--ok);background:var(--mint)}
+a{color:var(--ac);font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+textarea,input,select{font:16px/1.5 "Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px}
+select{padding:10px 12px;min-height:44px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{background:var(--yellow);color:#16151a}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-top:28px;padding-bottom:22px}
+.top h1{font:700 clamp(38px,6.5vw,60px)/1 "Source Serif 4",serif;letter-spacing:-.01em}
+.top h1 i{font-weight:600}
+.top p{margin:8px 0 0;max-width:58ch;font-size:18px}
+.badge{background:var(--pink);color:#fff;border-radius:16px;padding:12px 18px;font-weight:700;line-height:1.2;text-align:center;transform:rotate(-3deg)}
+.badge b{display:block;font-size:24px}
+.flag{display:flex;height:10px}.flag i{flex:1}.flag i:nth-child(1){background:var(--blue)}.flag i:nth-child(2){background:var(--orange)}.flag i:nth-child(3){background:var(--violet)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 18px;min-height:44px;font-weight:700}
+.tab[aria-selected=true]{color:#fff;border-color:transparent}
+#t1[aria-selected=true]{background:var(--blue)}#t2[aria-selected=true]{background:var(--orange)}#t3[aria-selected=true]{background:var(--violet)}
+@media(max-width:600px){.top .wrap{padding-top:16px;padding-bottom:14px;gap:10px}.top p{font-size:16px}.badge{padding:6px 12px;transform:none}.badge b{font-size:18px;display:inline}.tabs .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tab{padding:6px 8px;font-size:14px;line-height:1.2}}
+.kibar{background:color-mix(in srgb,var(--pink) 14%,var(--bg))}
+.kibar .wrap{padding-top:12px;padding-bottom:12px}
+.kibar summary{font-weight:700;cursor:pointer}
+.kibar ol{margin:10px 0;padding-left:22px}
+.kibar a{color:var(--pink)}
+.kibar input{flex:1 1 240px;width:auto}
+main{padding-top:20px;padding-bottom:60px;display:flex;flex-direction:column;gap:18px}
+main section{display:flex;flex-direction:column;gap:16px}
+#p1{--ac:var(--blue)}#p2{--ac:var(--orange)}#p3{--ac:var(--violet)}
+main section{--soft:color-mix(in srgb,var(--ac) 9%,var(--bg))}
+.notice{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px;color:var(--mut);font-weight:600}
+.lead{background:var(--ac);color:#fff;border-radius:22px;padding:clamp(20px,3.5vw,32px);display:flex;flex-direction:column;gap:12px}
+.lead h2{font:700 clamp(28px,4.5vw,40px)/1.1 "Source Serif 4",serif}
+.lead .sub{color:#fff;opacity:.95;font-size:18px;max-width:62ch}
+.lead label{font-weight:700}
+.lead select{background:#fff;color:#16151a;border-color:transparent}
+.lead .primary{background:#fff;color:var(--ac)}
+.lead .secondary{border-color:rgba(255,255,255,.7);color:#fff}
+.card{background:var(--bg);border:2.5px solid var(--ac);border-radius:18px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:10px}
+.article{background:var(--soft);border:0}
+.article h3{font:700 clamp(24px,3.4vw,32px)/1.1 "Source Serif 4",serif}
+.article .src{font-size:14px;color:var(--mut)}
+.article .body{font:18px/1.6 "Source Serif 4",serif}
+.article .body p{margin:0 0 10px}
+@media (min-width:760px){.article .body{columns:2;column-gap:28px}}
+.quote{font:italic 600 clamp(20px,2.8vw,26px)/1.35 "Source Serif 4",serif}
+h2{font:700 26px/1.15 "Source Serif 4",serif}
+h3{font:700 22px/1.15 "Source Serif 4",serif}
+.sub{color:var(--mut)}
+.label{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ac)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.primary{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:11px 20px;min-height:44px;font-weight:700}
+.secondary{background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.primary:disabled,.secondary:disabled{opacity:.5;cursor:default}
+textarea{width:100%;min-height:170px;resize:vertical;font-size:17px;line-height:1.6}
+.count{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.dot{flex:none;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-width:44px;min-height:44px;padding:8px 14px;font-weight:700}
+.dot.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.dot.done:not(.on){border-color:var(--ok);color:var(--ok)}
 .dot.done::after{content:" ✓"}
-.dot.on{background:var(--blue);color:#fff}
-.guide ul{margin:0;padding-left:18px}
-.guide li{margin:2px 0}
-.guide li::marker{content:"□  ";font-family:var(--mono);color:var(--blue)}
-.phrases{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px;align-items:flex-start}
-.phrase{font-family:var(--news);font-size:16px;font-style:italic;padding:3px 10px;background:var(--sky);border:none;border-radius:6px;text-align:left;color:var(--blue)}
-.phrase:hover{background:var(--sun);color:#1b1a2e}
-.label{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
-.fb{border-top:none;border-left:2px solid var(--pen);padding:4px 0 4px 16px}
-.fb .label{color:var(--pen)}
-.fb.g1{border-left-color:var(--ok);background:var(--mint);padding:10px 12px 10px 16px} .fb.g1 .label{color:var(--ok)}
-.grade{font-family:var(--news);font-style:italic;font-weight:700;font-size:22px;color:var(--pen);border:2px solid var(--pen);border-radius:50%;width:54px;height:54px;display:inline-flex;align-items:center;justify-content:center;transform:rotate(-8deg);flex:none}
-.fb.g1 .grade{color:var(--ok);border-color:var(--ok)}
-.fb ul{margin:2px 0 0;padding-left:18px}
-.better{white-space:pre-wrap;font-family:var(--news);font-size:17px;background:var(--clip);padding:10px 12px;border:1px solid var(--rule)}
-.notice{font-family:var(--mono);font-size:13px;color:var(--ink);background:var(--clip);border-radius:8px;padding:8px 12px}
-.busy{font-family:var(--mono);font-size:13px;color:var(--soft)}
-.busy::after{content:"_";animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.timer{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
-.kibar{background:var(--sky);border-radius:10px;padding:10px 14px}
-.kibar summary{font-weight:600;cursor:pointer}
-.kibar ol{margin:8px 0;padding-left:20px}
-.kibar input{flex:1 1 240px}
-mark.hl{color:#1b1a2e;border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.guide ul{margin:0;padding-left:22px}
+.guide li{margin:3px 0}
+.guide .sub{background:var(--soft);border-radius:12px;padding:10px 14px;color:var(--ink)}
+.phrases{display:flex;flex-wrap:wrap;gap:8px}
+.phrase{border:1.5px solid var(--line);background:var(--soft);border-radius:999px;padding:8px 14px;min-height:40px;font-weight:600;text-align:left;font-style:italic}
+.phrase:hover{border-color:var(--ac)}
+.fb{border-radius:18px;padding:clamp(16px,3vw,24px);background:var(--nobg)}
+.fb.g1{background:var(--okbg)}.fb.g2{background:var(--warnbg)}
+.fb .label{color:var(--ink)}
+.fb ul{margin:2px 0 0;padding-left:20px}
+.grade{font:700 40px/1 "Source Serif 4",serif;background:var(--yellow);color:#16151a;border-radius:14px;padding:6px 16px;flex:none}
+.better{white-space:pre-wrap;font:17px/1.6 "Source Serif 4",serif;background:var(--bg);border-radius:12px;padding:12px 14px}
+.busy{font-weight:600;color:var(--mut)}
+.busy::after{content:" …"}
+.timer{font:700 24px/1 "Source Serif 4",serif;font-variant-numeric:tabular-nums;background:var(--yellow);color:#16151a;border-radius:12px;padding:6px 14px}
+.timer:empty{display:none}
+mark.hl{color:#16151a;border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 mark.y{background:#ffe066} mark.g{background:#a8ecbd} mark.p{background:#ffbfd6} mark.b{background:#c3d0ff}
-.hlhint{font-size:13px;color:var(--soft);display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.hlclear{background:none;border:none;color:var(--blue);font-size:13px;font-weight:600;padding:2px 0;text-decoration:underline}
-.hlbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:999px;padding:8px 14px;box-shadow:0 8px 24px rgba(20,20,60,.22);z-index:50}
-.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1px var(--rule);padding:0}
+.hlhint{font-size:14px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.hlclear{background:none;border:none;color:var(--ac);font-size:14px;font-weight:700;padding:2px 0;text-decoration:underline}
+.hlbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;box-shadow:0 8px 24px rgba(0,0,0,.22);z-index:50}
+.hlbar .label{color:var(--mut)}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line);padding:0}
 .sw.y{background:#ffe066}.sw.g{background:#a8ecbd}.sw.p{background:#ffbfd6}.sw.b{background:#c3d0ff}
 .article .body{-webkit-user-select:text;user-select:text}
-footer{border-top:4px solid var(--sun);padding-top:12px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
-footer a{font-weight:600}
+footer{border-top:4px solid var(--yellow);margin-top:10px;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px 18px}
+footer .label{width:100%;color:var(--mut)}
+footer a{color:var(--blue)}
 [hidden]{display:none!important}
-@media (max-width:420px){h1{font-size:32px}}
-@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <div class="kicker"><span>Englisch · Klassenarbeit</span><span>One of Us Is Lying</span></div>
-  <h1>Outline, Compare, <span>Quote</span></h1>
-  <p class="sub" style="margin-top:8px">Drei Aufgaben, wie in der Arbeit: Artikel zusammenfassen, mit dem Roman vergleichen, ein Zitat auf eine Figur beziehen. Du schreibst auf Englisch, Erklärungen und Korrektur kommen auf Deutsch.</p>
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>One of Us Is <i>Lying</i></h1>
+      <p>Für die Englisch-KA: Zeitungsartikel zusammenfassen (Outline), mit dem Roman vergleichen, ein Zitat auf eine Figur beziehen. Du schreibst auf Englisch, Erklärungen und Korrektur kommen auf Deutsch.</p>
+    </div>
+    <div class="badge"><b>Englisch</b> Klassenarbeit</div>
+  </div>
+  <div class="flag"><i></i><i></i><i></i></div>
 </header>
-
-<div class="kibar" id="kibar" hidden>
+<nav class="tabs" aria-label="Bereiche">
+  <div class="wrap" role="tablist">
+    <button class="tab" role="tab" id="t1" aria-selected="true">Üben</button>
+    <button class="tab" role="tab" id="t2" aria-selected="false">Schritt für Schritt</button>
+    <button class="tab" role="tab" id="t3" aria-selected="false">Probearbeit</button>
+  </div>
+</nav>
+<div class="kibar" id="kibar" hidden><div class="wrap">
   <details id="kidet"><summary id="kisum">KI einrichten (für Aufgaben und Korrektur)</summary>
     <p style="margin-top:8px">Die Seite nutzt GitHub Models. Wenn du bei der Deutsch-KA schon einen Token eingetragen hast, ist er hier automatisch da. Sonst:</p>
     <ol>
@@ -115,18 +138,13 @@ footer a{font-weight:600}
     <div class="row"><input id="tok" type="password" autocomplete="off" placeholder="github_pat_..." aria-label="GitHub-Token"><button class="primary" id="toksave">Speichern</button><button class="secondary" id="tokdel">Löschen</button></div>
     <p class="sub" style="margin-top:8px;font-size:14px">Der Token bleibt nur in diesem Browser und landet nicht im Code auf GitHub. Gib ihn niemandem.</p>
   </details>
-</div>
-
-<div class="tabs" role="tablist">
-  <button class="tab" role="tab" id="t1" aria-selected="true">1 Üben</button>
-  <button class="tab" role="tab" id="t2" aria-selected="false">2 Schritt für Schritt</button>
-  <button class="tab" role="tab" id="t3" aria-selected="false">3 Probearbeit</button>
-</div>
+</div></div>
+<main class="wrap">
 <p class="notice" id="aiNote">Korrektur wird verbunden. Die eingebauten Artikel gehen schon.</p>
 
 <!-- PART 1 -->
-<section id="p1" style="display:flex;flex-direction:column;gap:14px">
-  <div class="card">
+<section id="p1">
+  <div class="lead">
     <h2>Einzelne Aufgaben üben</h2>
     <p class="sub">Such dir eine Aufgabenart aus. Du bekommst eine kurze Aufgabe, schreibst deine Antwort und kriegst sie korrigiert zurück.</p>
     <div class="row">
@@ -149,8 +167,8 @@ footer a{font-weight:600}
 </section>
 
 <!-- PART 2 -->
-<section id="p2" hidden style="display:flex;flex-direction:column;gap:14px">
-  <div class="card">
+<section id="p2" hidden>
+  <div class="lead">
     <h2>Den Aufsatz Schritt für Schritt schreiben</h2>
     <p class="sub">Lies zuerst den Artikel. Dann schreibst du den Aufsatz in sieben Teilen. Bei jedem Teil steht, was rein muss, und du kannst ihn prüfen lassen, bevor du weitermachst.</p>
     <div class="row">
@@ -181,8 +199,8 @@ footer a{font-weight:600}
 </section>
 
 <!-- PART 3 -->
-<section id="p3" hidden style="display:flex;flex-direction:column;gap:14px">
-  <div class="card">
+<section id="p3" hidden>
+  <div class="lead">
     <h2>Probearbeit</h2>
     <p class="sub">Eine komplette Arbeit mit neuem Artikel und Zitat, ohne Hilfen. Wenn du abgibst, bekommst du eine Note und eine Korrektur für jede Aufgabe.</p>
     <div class="row">
@@ -203,7 +221,7 @@ footer a{font-weight:600}
 </section>
 
 <footer>
-  <span class="label" style="width:100%">Andere Klassenarbeit</span>
+  <span class="label">Andere Klassenarbeit</span>
   <a href="../zusammenfassung/">Zusammenfassung aller Kapitel</a>
   <a href="../deutsch-ka/">Deutsch-KA: Gedichtanalyse lernen</a>
 </footer>
