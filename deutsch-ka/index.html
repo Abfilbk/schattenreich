@@ -163,6 +163,9 @@ main{padding:28px 0 60px}
 .pens .er,.pens .cl{background:var(--bg);color:var(--ink);border-color:var(--line)}
 .w{cursor:pointer;border-radius:4px;padding:0 1px;-webkit-tap-highlight-color:transparent}
 .w[data-m]{color:#16151a}
+.pens [data-pen=n]{background:var(--bg);color:var(--ink);border:2px dashed var(--pink)}.pens [data-pen=n][aria-pressed=true]{border-style:solid;border-color:var(--ink)}
+.note{margin:1px 0 6px 2.6em;padding:4px 10px;border-left:3px solid var(--pink);background:color-mix(in srgb,var(--pink) 12%,transparent);border-radius:0 8px 8px 0;font:italic 15px/1.4 "Source Sans 3",sans-serif;white-space:pre-wrap;cursor:pointer}
+.noted{margin:2px 0 8px 2.6em;display:flex;flex-wrap:wrap;gap:6px}.noted input{flex:1 1 170px;width:auto;padding:8px 10px}.noted button{min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:14px}.noted .ok{background:var(--pink);border-color:var(--pink);color:#fff}
 [data-m=y],.pens [data-pen=y]{background:#ffe14d}[data-m=g],.pens [data-pen=g]{background:#7fe3a8}[data-m=b],.pens [data-pen=b]{background:#9bbcff}[data-m=p],.pens [data-pen=p]{background:#ff9fc8}
 .ki{display:inline-block;background:var(--gold);color:var(--blk);font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
@@ -483,15 +486,29 @@ truemmer:{t:'Trümmersommer',a:'KI-generiert',j:'im Stil der Nachkriegslyrik',ki
 ['Hört nicht hin.','Baut Fenster, keine Mauern.','Pflanzt Bohnen in die Bombentrichter.','Vergesst nicht.']]}
 };
 const allPoems=()=>{const o={...POEMS};LS.get('ka-extra',[]).forEach(p=>o[p.id]=p);return o};
-const PENS=[['y','Wiederholung'],['g','Bild/Vergleich'],['b','Klang/Reim'],['p','Wichtig']];
+const PENS=[['y','Wiederholung'],['g','Bild/Vergleich'],['b','Klang/Reim'],['p','Wichtig'],['n','Notiz schreiben']];
 let pen=LS.get('ka-pen','y');
-const pensHTML=()=>`<div class="pens"><span>Markieren:</span>${PENS.map(([k,t])=>`<button data-pen="${k}" aria-pressed="${pen===k}">${t}</button>`).join('')}<button class="er" data-pen="x" aria-pressed="${pen==='x'}">Radierer</button><button class="cl" data-clear="1">Alles weg</button></div>`;
+const pensHTML=()=>`<div class="pens"><span>Markieren:</span>${PENS.map(([k,t])=>`<button data-pen="${k}" aria-pressed="${pen===k}">${t}</button>`).join('')}<button class="er" data-pen="x" aria-pressed="${pen==='x'}">Radierer</button><button class="cl" data-clear="1">Markierungen weg</button></div>`;
 const wordsHTML=(l,n,mk)=>{let i=0;return l.split(/(\s+)/).map(t=>{if(!t.trim())return t;const k=n+':'+(i++);return `<span class="w" data-w="${k}"${mk[k]?` data-m="${mk[k]}"`:''}>${esc(t)}</span>`}).join('')};
-function poemHTML(p,id){let n=0;const mk=LS.get('ka-mark-'+id,{});return `<div class="poem" data-id="${esc(id)}">${pensHTML()}<h3>${esc(p.t)}</h3><p class="by">${esc(p.a)}${p.ki?'<span class="ki">KI</span>':''}${p.j?' · '+esc(p.j):''}</p>${p.s.map(st=>`<div class="stro">${st.map(l=>{n++;return `<div class="ln" data-n="${n}"><span class="no">${n}</span><span>${wordsHTML(l,n,mk)}</span></div>`}).join('')}</div>`).join('')}${p.src?`<p class="src">${esc(p.src)}</p>`:''}</div>`}
+const noteHTML=(n,t)=>t?`<div class="note" data-note="${n}">${esc(t)}</div>`:'';
+function poemHTML(p,id){let n=0;const mk=LS.get('ka-mark-'+id,{}),nt=LS.get('ka-note-'+id,{});return `<div class="poem" data-id="${esc(id)}">${pensHTML()}<h3>${esc(p.t)}</h3><p class="by">${esc(p.a)}${p.ki?'<span class="ki">KI</span>':''}${p.j?' · '+esc(p.j):''}</p>${p.s.map(st=>`<div class="stro">${st.map(l=>{n++;return `<div class="ln" data-n="${n}"><span class="no">${n}</span><span>${wordsHTML(l,n,mk)}</span></div>${noteHTML(n,nt[n])}`}).join('')}</div>`).join('')}${p.src?`<p class="src">${esc(p.src)}</p>`:''}</div>`}
 const poemText=p=>{let n=0;return `„${p.t}“ – ${p.a} (${p.j||'Jahr unbekannt'})\n\n`+p.s.map(st=>st.map(l=>`V. ${++n}: ${l}`).join('\n')).join('\n\n')};
 function hl(box,lines){box.querySelectorAll('.ln').forEach(l=>l.classList.toggle('hl',!!lines&&lines.includes(+l.dataset.n)))}
 
+function noteSet(id,n,t){const nt=LS.get('ka-note-'+id,{});if(t)nt[n]=t;else delete nt[n];LS.set('ka-note-'+id,nt);
+  document.querySelectorAll('.poem').forEach(po=>{if(po.dataset.id!==id)return;const ln=po.querySelector(`.ln[data-n="${n}"]`);if(!ln)return;let nx=ln.nextElementSibling;while(nx&&(nx.classList.contains('note')||nx.classList.contains('noted'))){const r=nx;nx=nx.nextElementSibling;r.remove()}if(t)ln.insertAdjacentHTML('afterend',noteHTML(n,t))})}
+function noteEdit(ln){const po=ln.closest('.poem'),id=po.dataset.id,n=ln.dataset.n;po.querySelectorAll('.noted').forEach(x=>x.remove());
+  let nx=ln.nextElementSibling;if(nx&&nx.classList.contains('note'))nx.hidden=true;
+  const ed=mk('div','noted');const inp=mk('input');inp.placeholder='Notiz zu Vers '+n;inp.value=(LS.get('ka-note-'+id,{}))[n]||'';
+  const ok=mk('button','ok','Speichern'),del=mk('button',null,'Löschen'),no=mk('button',null,'Abbrechen');
+  const close=()=>{ed.remove();if(nx&&nx.classList.contains('note'))nx.hidden=false};
+  ok.onclick=()=>noteSet(id,n,inp.value.trim());del.onclick=()=>noteSet(id,n,'');no.onclick=close;
+  inp.onkeydown=ev=>{if(ev.key==='Enter')ok.click();if(ev.key==='Escape')close()};
+  ed.append(inp,ok,del,no);(nx&&nx.classList.contains('note')?nx:ln).insertAdjacentElement('afterend',ed);inp.focus()}
 document.addEventListener('click',e=>{
+  if(e.target.closest('.noted'))return;
+  const nb=e.target.closest('.poem .note');if(nb){const ln=nb.closest('.poem').querySelector(`.ln[data-n="${nb.dataset.note}"]`);if(ln)noteEdit(ln);return}
+  if(pen==='n'){const ln=e.target.closest('.poem .ln');if(ln){noteEdit(ln);return}}
   const pb=e.target.closest('.pens [data-pen]');
   if(pb){pen=pb.dataset.pen;LS.set('ka-pen',pen);document.querySelectorAll('.pens [data-pen]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pen===pen));return}
   const cb=e.target.closest('.pens [data-clear]');
