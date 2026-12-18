@@ -89,6 +89,9 @@ textarea{width:100%;min-height:170px;resize:vertical;font-size:17px;line-height:
 .grade{font:700 40px/1 "Source Serif 4",serif;background:var(--yellow);color:#16151a;border-radius:14px;padding:6px 16px;flex:none}
 .better{white-space:pre-wrap;font:17px/1.6 "Source Serif 4",serif;background:var(--bg);border-radius:12px;padding:12px 14px}
 .busy{font-weight:600;color:var(--mut)}
+.model{--ac:var(--green)}
+.model .better{background:color-mix(in srgb,var(--green) 9%,var(--bg))}
+.model h3{margin:0}
 .busy::after{content:" …"}
 .timer{font:700 24px/1 "Source Serif 4",serif;font-variant-numeric:tabular-nums;background:var(--yellow);color:#16151a;border-radius:12px;padding:6px 14px}
 .timer:empty{display:none}
@@ -189,12 +192,16 @@ footer a{color:var(--blue)}
       <button class="primary" id="check2">Prüfen</button>
       <button class="secondary" id="prev2">Zurück</button>
       <button class="secondary" id="next2">Weiter</button>
+      <button class="secondary" id="show2">Musterlösung</button>
     </div>
   </div>
+  <div id="model2"></div>
   <div id="fb2"></div>
   <div class="card" id="full2" hidden>
     <h3>Dein ganzer Aufsatz</h3>
     <div class="better" id="fullText"></div>
+    <div class="row"><button class="secondary" id="fullModel">Ganze Musterlösung daneben anzeigen</button></div>
+    <div id="fullModelBox"></div>
   </div>
 </section>
 
@@ -215,7 +222,8 @@ footer a{color:var(--blue)}
     <div class="row"><span class="timer" id="timer"></span></div>
     <div id="material3"></div>
     <div id="tasks3" style="display:flex;flex-direction:column;gap:14px"></div>
-    <div class="row"><button class="primary" id="submit3">Abgeben und bewerten lassen</button></div>
+    <div class="row"><button class="primary" id="submit3">Abgeben und bewerten lassen</button><button class="secondary" id="model3">Musterlösung anzeigen</button></div>
+    <div id="model3box" style="display:flex;flex-direction:column;gap:14px"></div>
     <div id="fb3" style="display:flex;flex-direction:column;gap:14px"></div>
   </div>
 </section>
@@ -335,7 +343,7 @@ function refreshAI(){
   $('kisum').textContent=ghTok()?"KI verbunden über GitHub Models (Token ändern)":"KI einrichten (für Aufgaben und Korrektur)";
   setAI();
 }
-function setAI(){['gen1','mat2ai','gen3','check2'].forEach(function(id){var b=$(id);if(b)b.disabled=!aiReady});}
+function setAI(){['gen1','mat2ai','gen3','check2','model3'].forEach(function(id){var b=$(id);if(b)b.disabled=!aiReady});}
 setAI();
 (async function(){
   if(window.claude&&claude.use){try{SAMPLE=await claude.use("sample")}catch(e){SAMPLE=null}}
@@ -399,6 +407,11 @@ function renderFeedback(box,f,heading){
 }
 var FBFORMAT='Reply ONLY with JSON: {"grade":1-6 (German school grade, 1 best),"summary":"one German sentence","good":["German bullet",...],"improve":["German bullet, concrete",...],"language":["wrong English -> correct English (short German explanation)",...max 5],"better":"an improved English version of the student\'s text, same length, keeping the student\'s ideas"}. Be honest and strict like a German English teacher, but encouraging. Check facts about the novel: point out wrong facts clearly.';
 
+/* ---------- model solutions ---------- */
+var MODELS={"Anonymous Gossip App Divides Ohio High School": {"q": "Three may keep a secret, if two of them are dead.", "s": ["The newspaper article \"Anonymous Gossip App Divides Ohio High School\" by Megan Hart, published in The Columbus Courier on March 4, 2025, deals with the problems an anonymous gossip app causes at a high school in Ohio.", "First, the author reports that a principal in Ohio has asked students to delete the anonymous gossip app \"Whisper Wall\" because rumors about their private lives spread across the school. According to the school counselor, several students have needed help, and one girl stayed away from school after a false rumor. Furthermore, some students defend the app, while others say it creates fear and mistrust. Finally, the school has started a program on online responsibility, but an expert warns that bans alone do not help.", "Both the article and the novel \"One of Us Is Lying\" by Karen M. McManus deal with an app that spreads rumors about students and with the harm it causes. In the article, the app \"Whisper Wall\" publishes rumors about relationships, families and grades. Similarly, in the novel Simon Kelleher runs the gossip app About That, which reveals the secrets of students at Bayview High. Just like the girl in the article who is accused of cheating on a test, Bronwyn is exposed for stealing her chemistry tests, and Addy is exposed for cheating on her boyfriend Jake with TJ. In both texts the app creates a climate of fear: at Bayview, everybody is afraid of ending up on About That.", "However, there are also important differences. Whereas the app in the article is anonymous, everybody in the novel knows that Simon runs About That, which gives him power but also makes him an outsider. Moreover, the consequences in the novel are far more extreme: Simon dies in detention, and Bronwyn, Addy, Cooper and Nate become suspects in a murder case. While the school in the article reacts with a program on online responsibility, in the novel the police suspect the four students and the media make their situation even worse. All in all, both texts show that rumors can destroy lives, but the novel shows much more drastically how dangerous they can be.", "The quotation \"Three may keep a secret, if two of them are dead\" by Benjamin Franklin means that a secret is only safe if just one person knows it. In other words, as soon as you share a secret with somebody, there is a risk that it will come out.", "The quotation fits Simon Kelleher very well. At the beginning of the novel, Simon seems to know everybody's secrets. With About That he shows that secrets rarely stay hidden, for example Bronwyn's cheating, Addy's affair with TJ and Nate's drug dealing. This shows that a secret is not safe once other people know about it. Later on, it turns out that Simon himself had the biggest secret: he planned his own death to frame the four students. But he could not do it alone. He paid two young men to cause a car accident in the parking lot, and Jake and Janae helped him. In the end, exactly these people reveal the truth: Sam Barron tells Bronwyn about the accident, Janae confesses, and Addy records Jake's confession. This is a good example of Franklin's idea, because the more people knew about the plan, the less secret it was.", "In my opinion, the quotation is very true for the novel. Almost every secret in the story comes out sooner or later, and the characters only feel free when they stop hiding. To sum up, the quotation shows that you cannot control a secret once you share it, so it is better to be honest from the start."]}, "Pressure to Perform: Student Athletes Speak Out": {"q": "This above all: to thine own self be true.", "s": ["The article \"Pressure to Perform: Student Athletes Speak Out\" by Daniel Ortiz, published in the Weekly Sports Review on October 12, 2025, deals with the pressure young athletes in the USA feel and how it affects their mental health.", "First, the author reports on a survey which shows that many young athletes suffer from pressure from parents, coaches and scouts, and that almost half of them feel their value depends on their performance. Furthermore, some athletes hide injuries or parts of their private lives because they are afraid of losing support. Finally, experts demand that young athletes are treated as teenagers first.", "Both the article and the novel \"One of Us Is Lying\" by Karen M. McManus deal with young athletes who suffer from pressure and keep secrets. In the article, parents plan their children's sporting careers for years. Similarly, in the novel Cooper's father Pop plans Cooper's baseball career in detail, calls him \"Cooperstown\" and has even moved the family to California for it. Just like the baseball player in the article who hides an injury because scouts are watching, Cooper hides an important part of himself: he is gay and secretly in a relationship with Kris, because he is afraid of losing his father's support and his chances in baseball. In both texts, the athletes feel that they are only valued for their performance.", "However, there are also differences. Whereas the article is based on a survey of more than 2,000 athletes, the novel focuses on the story of one person. In contrast to the athletes in the article, Cooper does not decide himself when to tell the truth: he is outed against his will when the police find Simon's real post about him. The article only mentions the fear of losing support, while the novel shows what happens afterwards: Cooper is humiliated at school and some scouts lose interest, but his friends stand by him and his father slowly begins to accept him. All in all, both texts show that pressure can make young people hide who they really are, but the novel also shows a way out.", "The quotation \"This above all: to thine own self be true\" from William Shakespeare's Hamlet means that the most important thing in life is to be honest with yourself. In other words, you should live as the person you really are and not pretend to be somebody else just to please others.", "The quotation fits Cooper Clay very well. At the beginning of the novel, Cooper is not true to himself. He plays the role of the perfect son and baseball star that his father expects, and he has a girlfriend, Keely, although he is gay. This shows that he hides his real identity to please others. Keely even tells him that he seems like a robot. Later on, his grandmother Nonny tells him that he does not have to love Keely, and he breaks up with her. When he is outed in chapter 22, he decides to tell his family the truth himself. Finally, he kisses Kris in public and chooses Cal State, the only college that did not turn away from him. This is a good example of the quotation, because Cooper only becomes happy when he stops pretending.", "In my opinion, the quotation describes Cooper's development perfectly. Living a lie made him feel like a machine, while being honest cost him a lot but made him free. To sum up, the quotation and Cooper's story teach the reader that being true to yourself can be hard, but it is the only way to live a real life."]}};
+function modelCard(title,text,note){var c=el('div','card model');c.appendChild(el('span','label','Musterlösung'));c.appendChild(el('h3',null,title));if(note)c.appendChild(el('p','sub',note));c.appendChild(el('div','better',text));return c}
+var MODELRULE="Write like a very good German student in grade 9/10 (B1/B2), not like a native professional writer. Simple, clear sentences, correct facts about the novel only (use the book summary), never invent quotations from the novel. The outline must be about one third of the article's length, present tense, no quotes, no opinion.";
+
 /* ---------- tabs ---------- */
 ['t1','t2','t3'].forEach(function(t,i){$(t).onclick=function(){['t1','t2','t3'].forEach(function(x,j){$(x).setAttribute('aria-selected',j===i?'true':'false');$('p'+(j+1)).hidden=j!==i})}});
 
@@ -428,8 +441,13 @@ function renderTask1(){
   if(task1.hint)c.appendChild(el('p','sub','Tipp: '+task1.hint));
   var ta=el('textarea');ta.id='ans1';ta.placeholder='Write here …';c.appendChild(ta);
   var cnt=el('span','count','0 Wörter');c.appendChild(cnt);ta.oninput=function(){cnt.textContent=words(ta.value)+' Wörter'};
-  var row=el('div','row'),b=el('button','primary','Prüfen');row.appendChild(b);c.appendChild(row);box.appendChild(c);
-  var fb=el('div');box.appendChild(fb);
+  var row=el('div','row'),b=el('button','primary','Prüfen');row.appendChild(b);var mb=el('button','secondary','Musterlösung');row.appendChild(mb);c.appendChild(row);box.appendChild(c);
+  var mbox=el('div');box.appendChild(mbox);var fb=el('div');box.appendChild(fb);
+  mb.onclick=async function(){if(task1.model){mbox.innerHTML='';mbox.appendChild(modelCard('So könnte eine gute Antwort aussehen',task1.model,task1.modelNote));return}
+    mb.disabled=true;busy(mbox,'Musterlösung wird geschrieben');
+    try{var r=await ask(BOOK+"\n\n"+RULES+"\n\n"+MODELRULE+"\n\nTask given to the student: "+JSON.stringify(task1)+'\n\nWrite a model answer for exactly this task. Reply ONLY with JSON: {"model":"the model answer in English","note":"one German sentence: what makes this answer good"}');task1.model=r.model;task1.modelNote=r.note;mbox.innerHTML='';mbox.appendChild(modelCard('So könnte eine gute Antwort aussehen',r.model,r.note))}
+    catch(e){errorBox(mbox,e)}
+    mb.disabled=false};
   b.onclick=async function(){
     if(words(ta.value)<5){fb.innerHTML='';fb.appendChild(el('p','notice','Schreib erst etwas, mindestens einen ganzen Satz.'));return}
     b.disabled=true;busy(fb,'wird korrigiert');
@@ -466,7 +484,7 @@ function draw2(){
   g.appendChild(el('p','sub','Tipp: '+s.tip));
   $('ans2').value=ans2[step]||'';cnt2();
   $('prev2').disabled=step===0;$('next2').textContent=step===STEPS.length-1?'Aufsatz anzeigen':'Weiter';
-  $('fb2').innerHTML='';
+  $('fb2').innerHTML='';$('model2').innerHTML='';$('model2').dataset.step='';$('show2').textContent='Musterlösung';$('fullModelBox').innerHTML='';
   $('full2').hidden=true;
 }
 function cnt2(){$('cnt2').textContent=words($('ans2').value)+' Wörter'}
@@ -490,6 +508,31 @@ $('check2').onclick=async function(){
     if(+f.grade&&+f.grade<=3){done2[step]=true;save2();var d=$('dots').children[step];if(d)d.classList.add('done')}
   }catch(e){errorBox(fb,e)}
   btn.disabled=!aiReady;
+};
+function staticModel2(){var m=MODELS[mat2.headline];if(!m)return null;var s=m.s.slice();if(mat2.quote!==m.q){[4,5,6].forEach(function(i){s[i]=null})}return s}
+function m2key(){return 'model2:'+(mat2.headline||'')+':'+(mat2.quote||'')}
+async function getModel2(){
+  var s=staticModel2();if(s&&s.every(Boolean))return s;
+  var c=load(m2key());if(c&&c.length===7)return c;
+  var r=await ask(BOOK+"\n\n"+RULES+"\n\n"+MODELRULE+"\n\nMaterial (newspaper article and quote):\n"+JSON.stringify(mat2)+"\n\nWrite a complete model essay for the three exam tasks (1 outline, 2 comparison with the novel, 3 explain the quote and relate it to a character), split into exactly these 7 parts: "+STEPS.map(function(x,i){return (i+1)+') '+x.title+': '+x.what}).join(' ')+'\nReply ONLY with JSON: {"steps":["part 1","part 2","part 3","part 4","part 5","part 6","part 7"]} (all parts in English).');
+  var out=(r.steps||[]).slice(0,7);while(out.length<7)out.push('');
+  if(s)s.forEach(function(x,i){if(x)out[i]=x});
+  store(m2key(),out);return out;
+}
+$('show2').onclick=async function(){
+  var box=$('model2'),btn=this;
+  if(box.childNodes.length&&box.dataset.step==String(step)){box.innerHTML='';box.dataset.step='';btn.textContent='Musterlösung';return}
+  btn.disabled=true;busy(box,'Musterlösung wird geladen');
+  try{var s=await getModel2();box.innerHTML='';box.dataset.step=String(step);box.appendChild(modelCard(STEPS[step].title,s[step]||'(leer)','Erst selbst schreiben, dann vergleichen. Deine Lösung muss nicht gleich sein, nur die Punkte aus der Liste oben sollten drin sein.'));btn.textContent='Musterlösung ausblenden'}
+  catch(e){errorBox(box,e)}
+  btn.disabled=false;
+};
+$('fullModel').onclick=async function(){
+  var box=$('fullModelBox'),btn=this;btn.disabled=true;busy(box,'Musterlösung wird geladen');
+  try{var s=await getModel2();var parts=[["1. Outline",[0,1]],["2. Comparison",[2,3]],["3. Quotation",[4,5,6]]];
+    box.innerHTML='';box.appendChild(modelCard('Ganzer Aufsatz',parts.map(function(p){return p[0]+"\n"+p[1].map(function(i){return s[i]}).filter(Boolean).join(' ')}).join("\n\n")))}
+  catch(e){errorBox(box,e)}
+  btn.disabled=false;
 };
 draw2();
 
@@ -558,7 +601,7 @@ document.addEventListener('click',function(ev){
 /* ---------- PART 3 ---------- */
 var exam=null, tid=null, endAt=0;
 $('gen3').onclick=async function(){
-  var b=this;b.disabled=true;$('exam3').hidden=false;var box=$('material3');busy(box,'Arbeit wird erstellt');$('tasks3').innerHTML='';$('fb3').innerHTML='';
+  var b=this;b.disabled=true;$('exam3').hidden=false;var box=$('material3');busy(box,'Arbeit wird erstellt');$('tasks3').innerHTML='';$('fb3').innerHTML='';$('model3box').innerHTML='';
   try{
     var m=await ask(BOOK+"\n\n"+RULES+"\n\n"+NOQUOTE+"\n\nCreate a complete exam for German students (about 15 years old, B1/B2) like a real class test. Write a fictional newspaper article (5 paragraphs, 300-380 words) about a real-world topic connected to the novel (vary the topic: gossip apps, cyberbullying, school or parental pressure, coming out, false accusations and media, controlling relationships, privacy, stereotypes). Choose one real, well-known short quote that fits a character of the novel. Write three tasks in exam English: 1 outline the article, 2 compare the article with the novel, 3 explain the quote and relate it to one character."+'\nReply ONLY with JSON: {"headline":"","source":"","author":"","date":"","body":["paragraph",...],"quote":"","qauthor":"","tasks":["1. ...","2. ...","3. ..."]}');
     if(!Array.isArray(m.tasks)||m.tasks.length<3)m.tasks=["1. Outline the main aspects of the article.","2. Compare the situation described in the article with the events in 'One of Us Is Lying'.","3. Explain the quotation and relate it to one character of the novel."];
@@ -570,6 +613,16 @@ $('gen3').onclick=async function(){
   }catch(e){errorBox(box,e)}
   b.disabled=!aiReady;
 };
+$('model3').onclick=async function(){
+  if(!exam)return;var box=$('model3box'),btn=this;
+  if(exam.model){drawModel3();return}
+  btn.disabled=true;busy(box,'Musterlösung wird geschrieben, das dauert etwas');
+  try{var r=await ask(BOOK+"\n\n"+RULES+"\n\n"+MODELRULE+"\n\nExam material:\n"+JSON.stringify({headline:exam.headline,source:exam.source,author:exam.author,date:exam.date,body:exam.body,quote:exam.quote,qauthor:exam.qauthor,qctx:exam.qctx,tasks:exam.tasks})+'\n\nWrite a model solution for all three tasks. Reply ONLY with JSON: {"answers":["task 1 in English","task 2 in English","task 3 in English"]}');
+    exam.model=(r.answers||[]).slice(0,3);drawModel3()}
+  catch(e){errorBox(box,e)}
+  btn.disabled=false;
+};
+function drawModel3(){var box=$('model3box');box.innerHTML='';exam.model.forEach(function(a,i){box.appendChild(modelCard('Aufgabe '+(i+1),a,i===0?'Vergleich sie mit deinem Text. Am meisten lernst du, wenn du vorher selbst geschrieben hast.':null))});box.firstChild&&box.firstChild.scrollIntoView({behavior:'smooth'})}
 function startTimer(min){
   clearInterval(tid);var t=$('timer');
   if(!min){t.textContent='';return}
