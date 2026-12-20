@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aschenkrone im Browser spielen</title>
+<meta name="description" content="Aschenkrone: ein dunkles Schattenreich, eine verfluchte Kathedrale und ein Boss. Gleich im Browser spielen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230d0716%27/%3E%3Cpath d=%27M4 26V10l6 8 6-12 6 12 6-8v16z%27 fill=%27%237cff8a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="top"><a class="other" href="../download/index.html">Für Windows herunterladen</a></nav>
+<header class="hero">
+  <h1>Aschenkrone</h1>
+  <p class="lead">Ein dunkles Schattenreich, eine verfluchte Kathedrale und ein Boss, der nicht fallen will.</p>
+  <button id="play" class="big" type="button">Spielen</button>
+  <p id="phone" class="note" hidden>Das Spiel braucht einen Computer mit Maus und Tastatur.</p>
+</header>
+<main>
+  <section id="stage" hidden aria-label="Spiel">
+    <div id="frame"><canvas id="canvas" tabindex="-1"></canvas></div>
+    <div id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+    <p id="msg" role="status"></p>
+    <button id="full" type="button" hidden>Vollbild</button>
+  </section>
+  <section class="shots" aria-label="Bilder">
+    <img src="img/kathedrale.jpg" alt="Die Vorhalle der Kathedrale im Kerzenlicht" loading="lazy">
+    <img src="img/aschenmark.jpg" alt="Blick von der Terrasse in die Aschenmark" loading="lazy">
+    <img src="img/statue.jpg" alt="Die grün leuchtende Riesenstatue" loading="lazy">
+  </section>
+  <section>
+    <h2>Steuerung</h2>
+    <table>
+      <thead><tr><th>Aktion</th><th>Tastatur und Maus</th></tr></thead>
+      <tbody>
+        <tr><td>Laufen</td><td>W A S D</td></tr>
+        <tr><td>Umschauen</td><td>Maus (erst ins Spiel klicken)</td></tr>
+        <tr><td>Leichter Angriff</td><td>linke Maustaste</td></tr>
+        <tr><td>Schwerer Angriff</td><td>Shift + linke Maustaste</td></tr>
+        <tr><td>Blocken</td><td>rechte Maustaste (halten)</td></tr>
+        <tr><td>Rollen</td><td>Leertaste</td></tr>
+        <tr><td>Sprinten</td><td><strong>C</strong> (halten) &ndash; im Browser nicht Strg, denn Strg+W schließt den Tab</td></tr>
+        <tr><td>Trank trinken</td><td>R</td></tr>
+        <tr><td>Ziel erfassen</td><td>Tab oder mittlere Maustaste</td></tr>
+        <tr><td>Interagieren</td><td>E</td></tr>
+        <tr><td>Inventar</td><td>I</td></tr>
+        <tr><td>Pause</td><td>Esc</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+<footer>
+  <h2>Credits</h2>
+  <p>Aschenkrone, ein Einzelprojekt. Gebaut mit Unity. Himmel und Oberflächen: Poly Haven (CC0). Figuren und Animationen: Adobe Mixamo.</p>
+</footer>
+<script src="play.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+:root{--bg:#0d0716;--panel:#181226;--line:#4a3566;--text:#e6dfcf;--dim:#b4aac4;--violet:#b9a6e8;--green:#7cff8a;--warn:#f0c08a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.65 Georgia,"Times New Roman",serif}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+.top{display:flex;justify-content:flex-end;padding:.7rem 1rem;background:#0d0716;border-bottom:1px solid var(--line)}
+.top a{font-variant:small-caps;letter-spacing:.12em;text-decoration:none;border-bottom:1px solid var(--green);padding:.15rem 0}
+.top a:hover{color:var(--text);border-color:var(--text)}
+.hero{position:relative;min-height:min(52vh,420px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:.4rem;padding:2rem max(1rem,calc((100% - 1160px)/2)) 2rem;background:linear-gradient(#0d0716cc,#0d071655 40%,#0d0716f2),url(aschenkrone/img/open2-terrace-wide.jpg) center 40%/cover;border-bottom:2px solid var(--line)}
+h1{margin:0;font-weight:normal;font-size:clamp(2.6rem,11vw,5.5rem);line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--text);text-shadow:0 2px 0 #000,0 0 18px #000}
+.lead{margin:0 0 .6rem;max-width:34rem;color:var(--text);text-shadow:0 1px 8px #000}
+main,footer{max-width:1200px;margin:0 auto;padding:1rem}
+h2{font-weight:normal;font-variant:small-caps;letter-spacing:.14em;color:var(--green);border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.big{display:inline-block;font:inherit;font-size:1.5rem;letter-spacing:.12em;text-transform:uppercase;padding:.55rem 2.6rem;background:#0d0716;color:var(--green);border:2px solid var(--green);border-radius:0;box-shadow:4px 4px 0 #1f3d2a;cursor:pointer;text-decoration:none}
+.big:hover{background:var(--green);color:#0d0716}
+.note,#msg{color:var(--warn)}
+#phone{background:#0d0716cc;padding:.3rem .6rem;margin:.4rem 0 0}
+#stage{margin:1.5rem 0}
+#frame{aspect-ratio:16/9;background:#000;border:2px solid var(--line)}
+#canvas{width:100%;height:100%;display:block}
+#bar{height:8px;background:#000;border:1px solid var(--line);margin-top:.5rem}
+#fill{height:100%;width:0;background:var(--green)}
+#full{font:inherit;margin-top:.5rem;padding:.3rem 1rem;background:var(--panel);color:var(--text);border:1px solid var(--violet);border-radius:0;cursor:pointer}
+#full:hover{background:var(--violet);color:#0d0716}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:2rem 0}
+.shots img{width:100%;height:auto;display:block;border:1px solid var(--line);filter:saturate(.85)}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{text-align:left;padding:.4rem .8rem;border-bottom:1px solid var(--line)}
+th{color:var(--violet);font-weight:normal;font-variant:small-caps;letter-spacing:.1em}
+ol{padding-left:1.4rem}
+footer{border-top:1px solid var(--line);margin-top:2rem;color:var(--dim);font-size:.95rem}
+footer h2{font-size:1.1rem;border:0}
+@media (max-width:480px){body{font-size:17px}.big{padding:.5rem 1.4rem;font-size:1.3rem}th,td{padding:.4rem .5rem}}
+@media (prefers-reduced-motion:no-preference){.big,#full{transition:background .25s,color .25s}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* aschenkrone-site */
